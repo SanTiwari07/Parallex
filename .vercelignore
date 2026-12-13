@@ -1,0 +1,8 @@
+# Everything Vercel does not need to upload for a static deploy.
+# The site lives in proposal/site and is served as-is.
+planning/
+video/
+proposal/node_modules/
+.git/
+PARALLAX_Deep_Technology_Research_Report.pdf
+README.md

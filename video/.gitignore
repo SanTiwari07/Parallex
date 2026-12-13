@@ -3,6 +3,7 @@ work/
 __pycache__/
 narration/*/log.txt
 .DS_Store
+thumbnail/_build/
 
 # Generated media stays local. Regenerate with the scripts in this folder
 # (audio.py, render.py, finish.py) or download the exports from the release.

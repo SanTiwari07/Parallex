@@ -1,424 +1,902 @@
 "use strict";
-const $ = (selector, root = document) => root.querySelector(selector);
-const all = (selector, root = document) => [...root.querySelectorAll(selector)];
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-const icon = (key) =>
-  '<svg class="icon" aria-hidden="true"><use href="#i-' + key + '"/></svg>';
-
-const menu = $(".menu");
-function toggleMenu(open) {
-  menu.setAttribute("aria-expanded", String(open));
-  $("nav").classList.toggle("show", open);
-  menu.innerHTML = icon(open ? "close" : "menu");
-}
-menu.onclick = () => {
-  const opening = !$("nav").classList.contains("show");
-  toggleMenu(opening);
-  if (opening) $("nav a").focus({ preventScroll: true });
-};
-document.addEventListener("focusin", (event) => {
-  if (
-    $("nav").classList.contains("show") &&
-    !event.target.closest("nav, .menu")
-  )
-    toggleMenu(false);
-});
-document.addEventListener("click", (event) => {
-  if (
-    !event.composedPath().includes(menu) &&
-    $("nav").classList.contains("show")
-  )
-    toggleMenu(false);
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && $("nav").classList.contains("show")) {
-    toggleMenu(false);
-    menu.focus();
-  }
-});
-
-// Depth slices preserve the rounded metal rim without a WebGL context.
-function makeHandset(root, start) {
-  const stage = $(".stage", root);
-  const spin = $(".spin", root);
-  let turn = start;
-  let drag;
-  const rim = $(".rail", root);
-  for (let n = -10; n <= 10; n++) {
-    const slice = document.createElement("i");
-    slice.style.transform = "translateZ(" + n * 0.525 + "em)";
-    rim.append(slice);
-  }
-  function rotate(angle) {
-    turn = angle;
-    root.style.setProperty("--turn", angle + "deg");
-    const tag = root.parentElement.querySelector(".hwtag");
-    if (tag)
-      tag.hidden =
-        Math.cos((angle * Math.PI) / 180) > 0 &&
-        tag.textContent === "Rear camera";
-    const face = Math.cos((angle * Math.PI) / 180) >= 0 ? "rear" : "front";
-    spin.setAttribute("aria-label", "Rotate handset to " + face + " view");
-  }
-  function flip() {
-    rotate(start + 180 * (Math.round((turn - start) / 180) + 1));
-  }
-  spin.onclick = flip;
-  stage.onpointerdown = (event) => {
-    if (!event.isPrimary || event.button !== 0) return;
-    drag = { x: event.clientX, angle: turn };
-    stage.setPointerCapture(event.pointerId);
-    root.classList.add("drag");
-  };
-  stage.onpointermove = (event) => {
-    if (drag && event.isPrimary)
-      rotate(drag.angle + (event.clientX - drag.x) * 0.88);
-  };
-  stage.onlostpointercapture = (event) => {
-    if (!drag) return;
-    root.classList.remove("drag");
-    const moved = turn - drag.angle;
-    drag = null;
-    if (Math.abs(moved) >= 12) {
-      const initial = Math.round((turn - moved - start) / 180);
-      const turns =
-        Math.sign(moved) * Math.max(1, Math.round(Math.abs(moved) / 180));
-      rotate(start + 180 * (initial + turns));
-    } else rotate(turn - moved);
-  };
-  return rotate;
-}
-makeHandset($("#overview .product"), -23);
-const rotateHardware = makeHandset($("#hardware .product"), 153);
-
-const links = all("nav a");
-const sections = links.map((link) => $(link.hash));
-let frame = 0;
-function scrollUpdate() {
-  frame = 0;
-  const max = document.documentElement.scrollHeight - innerHeight;
-  $(".progress").style.transform = "scaleX(" + scrollY / Math.max(1, max) + ")";
-  let current = 0;
-  sections.forEach((section, i) => {
-    if (section.getBoundingClientRect().top < innerHeight * 0.38) current = i;
-  });
-  links.forEach((link, i) =>
-    i === current
-      ? link.setAttribute("aria-current", "location")
-      : link.removeAttribute("aria-current"),
-  );
-  $("#overview .product").style.setProperty(
-    "--travel",
-    (reduced.matches || innerWidth < 721 ? 0 : Math.min(scrollY * 0.13, 90)) +
-      "px",
-  );
-}
-function schedule() {
-  if (!frame) frame = requestAnimationFrame(scrollUpdate);
-}
-addEventListener("scroll", schedule, { passive: true });
-addEventListener("resize", schedule);
-reduced.addEventListener("change", schedule);
-scrollUpdate();
-if ("IntersectionObserver" in window) {
-  const reveal = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("reveal");
-          reveal.unobserve(entry.target);
-        }
-      }),
-    { threshold: 0.07 },
-  );
-  all(".chapter .split, .duo>div, .flow").forEach((el) => reveal.observe(el));
-}
-
-// Illustrations only. Each tuple names exactly what each participant knows.
-const scenes = [
+const $ = (s, scope = document) => scope.querySelector(s);
+const all = (s, scope = document) => Array.from(scope.querySelectorAll(s));
+const svg = (name) =>
+  '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(n, a));
+const mix = (a, b, t) => a + (b - a) * t;
+const smooth = (t) => t * t * (3 - 2 * t);
+const mobile = matchMedia("(max-width:760px),(max-aspect-ratio:4/5)");
+const reduced = matchMedia("(prefers-reduced-motion:reduce)");
+const sections = all("main section"),
+  slots = all(".slot"),
+  copies = all(".copy");
+const rig = $("#rig"),
+  rotor = $("#rotor"),
+  display = $("#display");
+let active = -1,
+  place = 0,
+  part = 0,
+  mode = 3,
+  step = 0,
+  panel = "map",
+  saved = false,
+  linked = false,
+  received = false,
+  tracking = false;
+let spin = 0,
+  drag = null,
+  update = 0;
+const labels = [
+  "Product reveal",
+  "Loss of contact",
+  "Relay",
+  "Spatial tracking",
+  "Motion model",
+  "Hardware",
+  "App simulation",
+  "Impact",
+];
+const parts = [
   [
-    "A local contact",
-    "During an offline drill, A spots a missing placard in Bay 2. B is nearby, but the coordinator C is out of contact.",
+    "Camera",
+    "50 MP main camera",
+    "Recognize a known-size landmark, then use ARCore to align the local floor plan.",
+    "Rear camera",
+  ],
+  [
+    "IMU",
+    "Accelerometer + gyroscope",
+    "Estimate steps and turns between fixes. Suppress poor readings when the phone changes grip.",
+    "Motion input",
+  ],
+  [
+    "CPU",
+    "Qualcomm Oryon",
+    "Run the motion classifier locally, verify signatures and schedule queued reports.",
+    "Local compute",
+  ],
+  [
+    "GPU",
+    "Adreno GPU",
+    "Draw the floor plan, uncertainty regions and optional AR overlays. Measure frame time under load.",
+    "Rendering",
+  ],
+  [
+    "NPU",
+    "Hexagon NPU",
+    "Compare supported QNN execution with the CPU baseline. Keep the CPU path if compatibility or speed falls short.",
+    "Optional inference",
+  ],
+  [
+    "Radios",
+    "Bluetooth + Wi-Fi",
+    "Nearby Connections supplies local links. Our app must store and forward each report when a peer returns.",
+    "Peer link",
+  ],
+  [
+    "Storage",
+    "UFS 4.1",
+    "Save each signed report in Room before forwarding. Recover the pending queue after a restart.",
+    "Local queue",
+  ],
+  [
+    "Display",
+    "6.85″ AMOLED",
+    "Keep map labels and receipt states readable. Redraw on change to conserve power.",
+    "Map display",
+  ],
+  [
+    "Haptics",
+    "Dual-axis linear motor",
+    "Confirm a local save with a short tap if enabled. Keep the signed destination receipt separate.",
+    "Save feedback",
+  ],
+  [
+    "Battery",
+    "8,300 mAh typical · Malaysia",
+    "Test discharge with local radios, sensing and inference running together. Close the camera between fixes.",
+    "Power budget",
+  ],
+  [
+    "Thermals",
+    "Vapor chamber cooling",
+    "Monitor Android thermal status. Pause optional tracking and inference when hot, keeping manual zone entry available.",
+    "Thermal limits",
+  ],
+];
+const positions = [
+  [
+    "A printed landmark gives each phone a shared reference. ARCore would align camera motion with the drill plan, without GPS.",
+    "Camera + visual-inertial tracking",
+  ],
+  [
+    "An accelerometer detects steps. A gyroscope estimates turns. When tracking weakens, the uncertainty region widens.",
+    "Estimated position · Illustrative uncertainty",
+  ],
+  [
+    "No reliable fix? Choose Bay 2 on the shared floor plan. The report keeps the zone without inventing precise coordinates.",
+    "Manual zone · No point estimate",
+  ],
+];
+const predictions = [
+  ["Stationary", "Keep the last position when there’s no sustained movement."],
+  [
+    "Steady walking",
+    "Use a calibrated step length and heading for a short estimate between landmarks.",
+  ],
+  [
+    "Disturbed motion",
+    "A sudden turn or change of grip should widen uncertainty and prompt a new fix.",
+  ],
+  [
+    "Phone only",
+    "The phone turns in a stationary hand. The model would flag the motion and suppress a suspect step.",
+  ],
+];
+const story = [
+  [
+    "A marks Bay 2",
+    "The marshal records a missing placard. B is nearby. A and the coordinator C have no direct link.",
     "Draft",
     "Available",
     "No report",
     0,
   ],
   [
-    "A saves. B keeps a copy.",
-    "The signed observation is saved on A and copied to B. A still needs evidence from C.",
+    "A saves. B takes a copy.",
+    "A signs the observation. B verifies and stores the same record. The coordinator has yet to receive it.",
     "Pending",
-    "Copy stored",
+    "Stored",
     "No report",
     0,
   ],
   [
-    "Contact breaks",
-    "The two phones separate. B keeps the report queued until a new contact is available.",
+    "The link breaks",
+    "B carries the queued record between contacts. Without another meeting, delivery remains unknown.",
     "Pending",
-    "Copy retained",
+    "Queued",
     "No report",
     -1,
   ],
   [
-    "C stores the original",
-    "B meets C and forwards the same report. C saves it and signs a receipt. A cannot see that yet.",
+    "C saves the report",
+    "B meets C and forwards the original. C signs a storage receipt. A still sees pending.",
     "Pending",
     "Forwarded",
     "Stored",
     1,
   ],
   [
-    "The receipt travels back",
-    "C passes its signed receipt to B. The observation reached the desk, but A is still waiting.",
+    "The return journey",
+    "B takes the signed receipt back. If B never returns, A has no proof of storage.",
     "Pending",
-    "Receipt held",
+    "Receipt",
     "Stored",
     1,
   ],
   [
-    "A verifies the receipt",
-    "B reconnects with A. The sender verifies that C stored this exact report. Human review remains unknown.",
-    "C stored it",
-    "Receipt relayed",
+    "A verifies C’s receipt",
+    "A can now confirm that C stored this exact revision. Human review is still unknown.",
+    "Verified",
+    "Returned",
     "Stored",
     0,
   ],
 ];
-$("#seeRelay").href = "#sequence";
-let step = 0,
-  separated = false,
-  comparing = false;
-function showStep(index, blocked = false, compare = false) {
-  comparing = compare;
-  $("#compare").textContent = compare
-    ? "Return to sequential relay"
-    : "Compare simultaneous links";
-  step = index;
-  separated = blocked;
-  const [heading, description, ...states] = compare
-    ? [
-        "Two contacts at once",
-        "If B can maintain both links, it can forward A’s report immediately to C. The app still verifies and stores each copy. A and C never connect directly.",
-        "Pending",
-        "Forwarding",
-        "Stored",
-        0,
-      ]
-    : blocked
-      ? [
-          "No return contact",
-          "B cannot return the receipt. A has no way to confirm storage, even if C already has the report.",
-          "Pending",
-          "Receipt held",
-          "Stored",
-          -1,
-        ]
-      : scenes[index];
-  $(".scene b").textContent =
-    (blocked || compare ? "" : "0" + (index + 1) + " / ") + heading;
-  $(".scene p").textContent = description;
-  all(".peer").forEach((el, i) => {
-    $("small", el).textContent = states[i];
-    el.classList.toggle(
-      "active",
-      i === 0 || (i === 1 && index > 0) || (i === 2 && index >= 3),
-    );
-    const signed =
-      (i === 0 && index === 5) ||
-      (i === 1 && index >= 4) ||
-      (i === 2 && index >= 3);
-    el.classList.toggle("receipt", signed);
-    $(".mini b", el).textContent = signed
-      ? "receipt"
-      : el.classList.contains("active") && index
-        ? "report"
-        : "";
-  });
-  all(".edge").forEach(
-    (el, i) =>
-      (el.className =
-        "edge" +
-        (compare || i === states[3]
-          ? " on" + (index >= 4 ? " return" : "")
-          : "")),
-  );
-  all(".steps button").forEach((el, i) =>
-    el.setAttribute(
-      "aria-pressed",
-      String(index === i && !blocked && !compare),
-    ),
-  );
-  $("#prev").disabled = index === 0;
-  $("#next").innerHTML =
-    (blocked ? "Resume" : index === 5 ? "Replay" : "Next step") +
-    " " +
-    icon(index === 5 ? "rotate" : "arrow");
-  $("#detour").textContent = blocked
-    ? "Return to sequence"
-    : "What if B never returns?";
-}
-$("#prev").onclick = () => showStep(separated ? 4 : step - 1);
-$("#next").onclick = () => showStep(separated ? 5 : (step + 1) % 6);
-$("#reset").onclick = () => showStep(0);
-$("#compare").onclick = () => showStep(3, false, !comparing);
-$("#detour").onclick = () => showStep(4, !separated);
-all(".steps button").forEach(
-  (button, i) => (button.onclick = () => showStep(i)),
-);
-showStep(0);
 
-all(".choices").forEach((group) => {
-  const buttons = all("button", group);
-  function select(index) {
-    buttons.forEach((b, i) => {
-      b.setAttribute("aria-expanded", String(index === i));
-      b.nextElementSibling.hidden = index !== i;
-    });
-    if (group.dataset.group === "place") {
-      $(".plot").dataset.view = index;
-      $(".plot img").src =
-        "assets/plan.svg#" + ["align", "estimate", "zone"][index];
-      $(".plotTag").textContent = [
-        "Landmark alignment",
-        "Uncertain estimate",
-        "Manual zone",
-      ][index];
-    } else {
-      $(".hwtag").textContent = [
-        "Rear camera",
-        "Local compute",
-        "Peer connection",
-        "Report queue",
-      ][index];
-      rotateHardware([153, -22, 206, -27][index]);
-      $(".hwtag").style.top = ["13%", "37%", "25%", "59%"][index];
-    }
-    schedule();
+function slices(node, count, start, delta, tag) {
+  const fragment = document.createDocumentFragment();
+  for (let i = 0; i < count; i++) {
+    const layer = document.createElement(tag);
+    layer.style.transform = "translateZ(" + (start + i * delta) + "px)";
+    fragment.append(layer);
   }
-  buttons.forEach((b, i) => (b.onclick = () => select(i)));
-  select(0);
-});
-
-const modes = [
-  "Still · With no consistent motion, the position should stay fixed.",
-  "Walking · Regular steps can support a short estimate while the phone orientation is known.",
-  "Disturbed · Turns or a changing grip should widen uncertainty and prompt realignment.",
-  "Phone only · The model would flag hand movement with stationary feet to help suppress false steps.",
-];
-function drawMode(index) {
-  const d = Array.from({ length: 501 }, (_, x) => {
-    const phase = x / 9;
-    const y = [
-      2 * Math.sin(x * 0.7),
-      33 * Math.sin(phase) + 11 * Math.sin(phase * 2.0),
-      35 * Math.sin(phase * 0.71) * Math.cos(x * 0.22) +
-        21 * Math.sin(phase * 3),
-      53 * Math.exp(-((x - 233) ** 2) / 6900) * Math.sin(phase * 0.77),
-    ][index];
-    return (
-      (x ? "L" : "M") +
-      x +
-      " " +
-      (75 + y + 1.2 * Math.cos(phase * 7)).toFixed(1)
-    );
-  }).join(" ");
-  $("#wave").setAttribute("d", d);
-  if (!reduced.matches)
-    $("#wave").animate(
-      [{ strokeDasharray: "0 2000" }, { strokeDasharray: "2000 2000" }],
-      { duration: 750 },
-    );
-  $(".motion p").textContent = modes[index];
-  all(".modes button").forEach((button, i) =>
-    button.setAttribute("aria-pressed", String(i === index)),
-  );
+  node.prepend(fragment);
 }
-all(".modes button").forEach((b, i) => (b.onclick = () => drawMode(i)));
-drawMode(3);
+slices($(".frame"), 34, -16.5, 1, "i");
+slices($(".camera"), 12, 0, 1, "u");
 
-// Ephemeral, scripted app walkthrough. No device APIs or storage.
+function linkMenu(open) {
+  $("#nav").classList.toggle("show", open);
+  $("#hamburger").setAttribute("aria-expanded", String(open));
+  $("#hamburger").innerHTML = svg(open ? "close" : "menu");
+  if (open) $("nav a").focus({ preventScroll: true });
+}
+$("#hamburger").onclick = () => linkMenu(!$("#nav").classList.contains("show"));
+document.addEventListener("click", (event) => {
+  if (
+    $("#nav").classList.contains("show") &&
+    !event.composedPath().includes($("#hamburger"))
+  )
+    linkMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && $("#nav").classList.contains("show")) {
+    linkMenu(false);
+    $("#hamburger").focus();
+  }
+});
+document.addEventListener("focusin", (e) => {
+  if (
+    $("#nav").classList.contains("show") &&
+    !e.target.closest("nav,#hamburger")
+  )
+    linkMenu(false);
+});
 const dialog = $("dialog");
-let saved = false,
-  receipt = false;
-const action = (label, target) =>
-  '<button class="pill blue" data-tab="' + target + '">' + label + "</button>";
-function renderApp(tab, focus = true) {
-  const pages = [
-    '<img src="assets/plan.svg" alt="Ground floor exercise plan with Bay 2 marked"><h3>Bay 2 · West wing</h3><p>Manual zone · Ground floor</p>' +
-      (saved ? action("View report", 4) : action("Record observation", 3)),
-    "<h3>Reports</h3>" +
-      (saved
-        ? '<button class="row" data-tab="4">Missing placard · Bay 2 ' +
-          icon("chevron") +
-          "</button><b>" +
-          (receipt ? "Stored by coordinator" : "Pending receipt") +
-          "</b>"
-        : "<p>No reports in this exercise yet.</p>" +
-          action("Record observation", 3)),
-    "<h3>Exercise team</h3><p>Enrolled roles for this illustration. Contact does not indicate personal safety.</p>" +
-      ["A · Field marshal", "B · Relay", "C · Coordinator"]
-        .map(
-          (label, i) =>
-            '<div class="row">' +
-            label +
-            "<small>" +
-            ["You", "Carries a copy", "Destination"][i] +
-            "</small></div>",
-        )
-        .join(""),
-    '<h3>Review observation</h3><p>Example drill report</p><div class="row">Observation <strong>Missing placard</strong></div><div class="row">Place <strong>Bay 2 · Manual</strong></div><div class="row">Destination <strong>Coordinator C</strong></div><p>Enrolled relays can read this report.</p>' +
-      action("Save & queue", 5),
-    "<h3>Missing placard</h3><p>Bay 2 · Manual zone</p><b>" +
-      (receipt
-        ? "Stored by coordinator device"
-        : "Waiting for coordinator receipt") +
-      '</b><div class="row">A · Marshal<small>Saved here</small></div><div class="row">B · Relay<small>' +
-      (receipt ? "Receipt relayed" : "Copy stored") +
-      '</small></div><div class="row">C · Coordinator<small>' +
-      (receipt ? "Storage verified" : "Unknown") +
-      "</small></div><p>Human review unknown.</p>" +
-      (receipt
-        ? action("Back to map", 0)
-        : action("Simulate receipt return", 6)),
-  ];
-  $(".pane").innerHTML = pages[tab];
-  all(".demoNav button").forEach((button, i) =>
-    button.setAttribute("aria-pressed", String(i === (tab >= 3 ? 1 : tab))),
-  );
-  const title = $(".pane h3");
-  title.tabIndex = -1;
-  if (focus) title.focus({ preventScroll: true });
-  dialog.scrollTop = 0;
-}
-dialog.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-tab]");
-  if (!button) return;
-  const tab = Number(button.dataset.tab);
-  if (tab === 5) saved = true;
-  if (tab === 6) receipt = true;
-  renderApp(tab > 4 ? 4 : tab);
-});
-all(".open").forEach(
-  (button) =>
-    (button.onclick = () => {
-      renderApp(0, false);
+all("[data-read]").forEach(
+  (b) =>
+    (b.onclick = () => {
       dialog.showModal();
+      dialog.scrollTop = 0;
     }),
 );
-$(".modalhead button").onclick = () => dialog.close();
-$("#clear").onclick = () => {
-  saved = receipt = false;
-  renderApp(0);
-};
-dialog.addEventListener("click", (event) => {
-  if (event.target !== dialog) return;
-  const rect = dialog.getBoundingClientRect();
+$("button", dialog).onclick = () => dialog.close();
+dialog.onclick = (e) => {
+  const r = dialog.getBoundingClientRect();
   if (
-    event.clientX < rect.left ||
-    event.clientX > rect.right ||
-    event.clientY < rect.top ||
-    event.clientY > rect.bottom
+    e.target === dialog &&
+    (e.clientX < r.left ||
+      e.clientX > r.right ||
+      e.clientY < r.top ||
+      e.clientY > r.bottom)
   )
     dialog.close();
+};
+
+function tabs(id, onSelect) {
+  const buttons = all("#" + id + " button");
+  function choose(i) {
+    buttons.forEach((b, k) => b.setAttribute("aria-pressed", String(i === k)));
+    const oldPose = rotor.style.transform;
+    onSelect(i);
+    spin = 0;
+    render();
+    updateStage();
+    if (!reduced.matches && oldPose !== rotor.style.transform)
+      rotor.animate(
+        [{ transform: oldPose }, { transform: rotor.style.transform }],
+        { duration: 590, easing: "cubic-bezier(.2,.68,.33,1)" },
+      );
+  }
+  buttons.forEach((b, i) => (b.onclick = () => choose(i)));
+}
+$("#parts").innerHTML = parts
+  .map(([title]) => "<button>" + title + "</button>")
+  .join("");
+tabs("parts", (i) => (part = i));
+tabs("position", (i) => (place = i));
+tabs("modes", (i) => (mode = i));
+$("#next").onclick = () => {
+  step = (step + 1) % story.length;
+  render();
+};
+$("#prev").onclick = () => {
+  step = Math.max(0, step - 1);
+  render();
+};
+$("#restart").onclick = () => {
+  step = 0;
+  render();
+};
+
+function relay() {
+  const [title, desc, ...data] = story[step];
+  $("#lines").classList.toggle("idle", step === 0);
+  $(".relayText b").textContent = title;
+  $(".relayText p").textContent = desc;
+  $("#prev").disabled = step === 0;
+  $("#next").innerHTML =
+    step === 5 ? "Replay " + svg("rotate") : "Next " + svg("arrow");
+  $("#step").textContent = "0" + (step + 1) + " / 06";
+  all("#lines i").forEach(
+    (line, i) =>
+      (line.className =
+        i === data[3] ? "on" + (step >= 4 ? " return" : "") : ""),
+  );
+  [$("#otherA"), display, $("#otherC")].forEach((target, i) => {
+    target.innerHTML =
+      '<div class="relayScreen"><small>PARALLAX</small><strong>' +
+      "ABC"[i] +
+      "</strong>" +
+      svg(["pin", "layers", "note"][i]) +
+      "<b>" +
+      ["Marshal", "Relay", "Coordinator"][i] +
+      "</b><em>" +
+      data[i] +
+      "</em></div>";
+  });
+}
+
+const bar =
+  '<div class="bar"><img src="assets/mark.svg" alt="">PARALLAX<small>DRILL</small></div>';
+const field = (key, value) =>
+  '<div class="field"><small>' + key + "</small>" + value + "</div>";
+const action = (to, label) =>
+  '<button class="appAction" data-action="' + to + '">' + label + "</button>";
+const map = (variant) => '<div class="map ' + variant + '"></div>';
+function observation(offline = false) {
+  return (
+    bar +
+    (offline
+      ? '<div class="offline">' + svg("close") + " Internet unavailable</div>"
+      : "") +
+    map("") +
+    '<small>Manual zone · West wing</small><h3>Missing placard</h3><p>Bay 2 · Ground floor</p><div class="warning">' +
+    svg("clock") +
+    " Pending receipt</div>"
+  );
+}
+function app() {
+  const state = received
+    ? "Verified storage"
+    : saved
+      ? "Pending receipt"
+      : "No reports";
+  const pages = {
+    map:
+      '<div class="map ' +
+      (tracking ? "tracking" : "zone") +
+      '"><button class="locator" data-action="locate">' +
+      svg("scan") +
+      (tracking ? " Use zone" : " Estimate") +
+      "</button></div><small>" +
+      (tracking ? "Illustrative estimate" : "Manual zone") +
+      "</small><h3>Bay 2 · West wing</h3><p>" +
+      state +
+      "</p>" +
+      action(
+        saved ? "log" : "report",
+        saved ? "View receipt" : "Record observation",
+      ),
+    report: saved
+      ? "<h3>Report saved</h3><p>This example already has a signed observation.</p>" +
+        action("log", "View details")
+      : "<small>Exercise observation</small><h3>Missing placard</h3>" +
+        field("Zone", "Bay 2 · Manual") +
+        field("Send to", "Coordinator C") +
+        "<p>Enrolled relay devices can read this report. Your location choice stays with this revision.</p>" +
+        action("save", "Save and queue"),
+    network:
+      "<small>Nearby devices</small><h3>" +
+      (linked ? "Contact restored" : "Local queue") +
+      "</h3>" +
+      field("A · Marshal", saved ? "Saved locally" : "Your device") +
+      field(
+        "B · Relay",
+        linked
+          ? "Returning with receipt"
+          : saved
+            ? "Copy held · Separated"
+            : "Nearby",
+      ) +
+      field("C · Coordinator", linked ? "Stored via B" : "No direct contact") +
+      (!saved
+        ? action("report", "Create a report first")
+        : linked
+          ? action("log", "Inspect receipt")
+          : action("connect", "Simulate B meeting C")),
+    log:
+      "<small>Receipt details</small><h3>" +
+      state +
+      "</h3>" +
+      (saved
+        ? field("Bay 2 · Manual", "Missing placard") +
+          field(
+            "Stored on C",
+            received ? "Signature verified" : "Not yet verified",
+          ) +
+          field("Human review", "Unknown") +
+          (received
+            ? action("map", "Back to map")
+            : linked
+              ? action("verify", "Return receipt to A")
+              : action("network", "Check relay contact"))
+        : "<p>Start with a drill observation.</p>" +
+          action("report", "Record observation")),
+  };
+  display.innerHTML =
+    bar +
+    pages[panel] +
+    '<div class="appTabs">' +
+    ["map", "report", "network", "log"]
+      .map(
+        (id, i) =>
+          '<button aria-pressed="' +
+          (id === panel) +
+          '" data-action="' +
+          id +
+          '">' +
+          svg(["map", "note", "team", "check"][i]) +
+          ["Map", "Report", "Peers", "Receipt"][i] +
+          "</button>",
+      )
+      .join("") +
+    "</div>";
+  all("#tasks button").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.panel === panel)),
+  );
+}
+function navigate(to, focus = false) {
+  if (to === "save") {
+    saved = true;
+    panel = "network";
+  } else if (to === "connect") {
+    linked = true;
+    panel = "log";
+  } else if (to === "verify") {
+    received = true;
+    panel = "log";
+  } else if (to === "locate") tracking = !tracking;
+  else panel = to;
+  app();
+  if (focus) {
+    const el = $("h3", display);
+    el.tabIndex = -1;
+    el.focus({ preventScroll: true });
+  }
+}
+display.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-action]");
+  if (b) navigate(b.dataset.action, true);
 });
+all("#tasks button").forEach(
+  (b) => (b.onclick = () => navigate(b.dataset.panel)),
+);
+$("#resetApp").onclick = () => {
+  saved = linked = received = tracking = false;
+  navigate("map");
+};
+
+function chip() {
+  const wave = Array.from({ length: 221 }, (_, x) => {
+    const t = x / 6,
+      y = [
+        Math.sin(t * 6) * 1.4,
+        19 * Math.sin(t) + 5 * Math.cos(t * 2),
+        19 * Math.sin(x / 4) * Math.cos(x * 0.2) + 12 * Math.sin(x),
+        28 * Math.exp(-((x - 98) ** 2) / 1400) * Math.sin(t),
+      ][mode];
+    return (x ? "L" : "M") + x + " " + (36 + y).toFixed(1);
+  }).join(" ");
+  return (
+    '<div class="engine"><small>IMU · Signal input</small><svg viewBox="0 0 220 72"><path stroke="#ffc328" stroke-width="2" fill="none" d="' +
+    wave +
+    '"/></svg><div class="chip">Snapdragon<small>Motion model</small></div><p>Oryon CPU · LiteRT<br>Hexagon NPU optional<br>Adreno GPU · Map</p><b>' +
+    predictions[mode][0] +
+    "</b><small>Conceptual pipeline</small></div>"
+  );
+}
+function hardwareView() {
+  const item = parts[part];
+  const icons = [
+    "scan",
+    "orbit",
+    "layers",
+    "map",
+    "layers",
+    "wifi",
+    "note",
+    "map",
+    "signal",
+    "clock",
+    "layers",
+  ];
+  const feed = [
+    "",
+    "Acceleration + rotation",
+    "Event bytes",
+    "Local plan",
+    "Motion window",
+    "Local contact",
+    "Signed report",
+    "Report status",
+    "Local save",
+    "Drill workload",
+    "Thermal status",
+  ];
+  const result = [
+    "",
+    "Step quality",
+    "Signature check",
+    "Uncertainty overlay",
+    "CPU fallback",
+    "Peer exchange",
+    "Durable copy",
+    "Visible feedback",
+    "Tactile cue",
+    "Discharge test",
+    "Pause tracking",
+  ];
+  return (
+    '<div class="engine schematic"><small>Functional diagram</small><b>' +
+    feed[part] +
+    '</b><div class="wires"></div><div class="chip">' +
+    svg(icons[part]) +
+    "<small>" +
+    item[0] +
+    '</small></div><div class="wires"></div><b>' +
+    result[part] +
+    "</b><small>" +
+    item[3] +
+    "</small></div>"
+  );
+}
+function render() {
+  if (active < 0) return;
+  $("#flip").hidden = [2, 4, 6].includes(active);
+  $("#station").classList.toggle("scan", active === 3 && place === 0);
+  $("#station").innerHTML =
+    active === 3 && place === 0
+      ? '<svg viewBox="0 0 80 80"><path d="M4 22V4H22M58 4H76V22M76 58V76H58M22 76H4V58" fill="none" stroke="#ffc328" stroke-width="3"/><path fill="#fff" d="M13 13H36V36H13ZM43 13H67V23H43ZM55 27H67V46H55ZM13 43H25V67H13ZM32 43H47V54H32ZM39 59H66V68H39Z"/></svg>'
+      : "";
+
+  rig.style.cursor = active === 6 ? "auto" : "grab";
+  display.setAttribute("aria-hidden", String(active !== 6));
+  if (active === 2) relay();
+  else if (active === 6) app();
+  else if (active === 4) display.innerHTML = chip();
+  else if (active === 5 && part !== 0) display.innerHTML = hardwareView();
+  else if (active === 3)
+    display.innerHTML =
+      bar +
+      map(place === 1 ? "tracking" : "zone") +
+      "<h3>" +
+      (place === 1 ? "Estimated area" : "Manual zone") +
+      "</h3><p>" +
+      positions[place][1] +
+      "</p>";
+  else display.innerHTML = observation(active === 1);
+  $("#placeText").textContent = positions[place][0];
+  $("#placeNote").textContent = positions[place][1];
+  $("#inference").textContent = predictions[mode][1];
+  $(".spec b").textContent = parts[part][1];
+  $(".spec p").textContent = parts[part][2];
+  for (const [id, value] of [
+    ["position", place],
+    ["modes", mode],
+    ["parts", part],
+  ])
+    all("#" + id + " button").forEach((b, i) =>
+      b.setAttribute("aria-pressed", String(i === value)),
+    );
+}
+
+// A static sampled height field. Only its compositor offset changes during scroll.
+const canvas = $("#land");
+function landscape() {
+  const w = innerWidth,
+    h = innerHeight,
+    d = Math.min(2, devicePixelRatio);
+  canvas.width = w * d;
+  canvas.height = h * d;
+  const ctx = canvas.getContext("2d");
+  ctx.scale((w * d) / 1440, (h * d) / 900);
+  let seed = 777;
+  function random() {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  }
+  const glow = ctx.createRadialGradient(994, 480, 25, 994, 480, 668);
+  glow.addColorStop(0, "#9e6a244d");
+  glow.addColorStop(1, "#9e6a2400");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, 1440, 900);
+  for (let i = 0; i < 1700; i++) {
+    const x = random() * 1440,
+      y = random() * 900;
+    ctx.fillStyle =
+      "rgba(250,203,127," + random() * (x < 620 ? 0.1 : 0.46) + ")";
+    ctx.fillRect(x, y, random() * 1.7, 1.1);
+  }
+  for (let j = 0; j < 116; j++) {
+    const v = j / 115;
+    ctx.beginPath();
+    for (let x = -10; x < 1460; x += 3) {
+      const u = x / 1440;
+      const peak = (a, b) => Math.exp(-(((u - a) / b) ** 2));
+      const y =
+        665 +
+        370 * v -
+        126 * peak(0.04 + v * 0.28, 0.19) +
+        75 * Math.sin(u * 7.5 + v * 4) -
+        285 * peak(0.59 + v * 0.3, 0.135) -
+        340 * peak(1.07 - v * 0.22, 0.135) +
+        62 * Math.cos(v * 6 + u * 12);
+      const fade = clamp((y - 430) / 220) * (0.25 + 0.75 * u);
+      if (x < 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+      if (random() > 0.6) {
+        const radius = random() * (j % 7 === 0 ? 2.15 : 1.28);
+        ctx.fillStyle = "rgba(255,202,99," + random() * 0.88 * fade + ")";
+        ctx.fillRect(x, y, radius, radius);
+      }
+    }
+    ctx.strokeStyle =
+      "rgba(244,181,65," + (j % 6 === 0 ? 0.48 : 0.17) * (1 - v * 0.8) + ")";
+    ctx.lineWidth = j % 6 === 0 ? 0.95 : 0.64;
+    ctx.stroke();
+  }
+}
+const nav = all("nav a"),
+  rail = all(".index a");
+rail.forEach((link, i) => link.setAttribute("aria-label", labels[i]));
+function select(index) {
+  rotor.style.transition = "";
+  rotor.getAnimations().forEach((a) => a.cancel());
+  active = index;
+  spin = 0;
+  drag = null;
+  $(".index b").textContent = "0" + (index + 1);
+  [nav, rail].forEach((group) =>
+    group.forEach((link, i) => {
+      if (i === index) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }),
+  );
+  $("#flip").setAttribute(
+    "aria-label",
+    "Rotate approximate handset · " + labels[index],
+  );
+  render();
+}
+
+// Each pose belongs to an actual layout slot. Offsets are interpolated in scroll space.
+function updateStage() {
+  update = 0;
+  const h = innerHeight,
+    w = innerWidth,
+    narrow = mobile.matches;
+  const bounds = sections.map((el) => el.getBoundingClientRect());
+  const boxes = slots.map((el) => el.getBoundingClientRect());
+  const shifts = all(".scene").map((scene) => {
+    const r = scene.getBoundingClientRect();
+    return clamp(r.top, h - r.height, 0) - r.top;
+  });
+  let a = 0;
+  while (a < 7 && bounds[a + 1].top <= 1) a++;
+  const b = Math.min(7, a + 1);
+  const t =
+    a === b ? 0 : clamp(1 - bounds[b].top / Math.min(h, bounds[a].height));
+  let f = smooth(clamp((t - 0.08) / 0.84));
+  if (reduced.matches) f = +(t > 0.5);
+  const index = f >= 0.5 ? b : a;
+  if (index !== active) select(index);
+  const pose = (i) => {
+    const box = boxes[i];
+    const height = Math.min(narrow ? 610 : 850, box.height);
+    const rear = place === 0;
+    const frontPart = part !== 0;
+    // Yaw, roll, pitch, relative scale.
+    const angles = [
+      [207, 19, -8, 0.875],
+      [341, -10, 5, 0.91],
+      [360, 0, 0, 0.83],
+      rear ? [523, -13, -5, narrow ? 0.85 : 1.19] : [365, -4, 0, 0.92],
+      [357, 4, 0, 0.95],
+      frontPart ? [343, 5, 2, 0.94] : [516, -10, -3, 0.87],
+      [360, 0, 0, 0.99],
+      [564, 15, -7, 0.86],
+    ][i];
+    const width = Math.min(
+      (height * angles[3] * 300) / 639,
+      box.width * (i === 2 ? 0.27 : 0.77),
+    );
+    const macro = i === 3 && rear && !narrow ? width * 0.39 : 0;
+    return {
+      x: box.left + box.width / 2,
+      y: box.top + box.height / 2 + shifts[i] + macro,
+      width,
+      angles,
+    };
+  };
+  const p = pose(a),
+    q = pose(b);
+  const x = mix(p.x, q.x, f);
+  const y = mix(p.y, q.y, f);
+  const W = mix(p.width, q.width, f) * (1 - 0.075 * Math.sin(f * Math.PI));
+  const [yaw, roll, pitch] = p.angles.map((v, i) => mix(v, q.angles[i], f));
+  const transform = (cx, cy, width) =>
+    "translate3d(" +
+    (cx - width / 2) +
+    "px," +
+    (cy - (width * 639) / 600) +
+    "px,0) scale(" +
+    width / 300 +
+    ")";
+  const turn = yaw + spin * smooth(clamp(Math.abs(f - 0.5) * 2));
+  rig.style.transform = transform(x, y, W);
+  rotor.style.transform =
+    "rotateZ(" +
+    roll +
+    "deg) rotateX(" +
+    pitch +
+    "deg) rotateY(" +
+    turn +
+    "deg)";
+  rotor.style.setProperty(
+    "--light",
+    50 + 48 * Math.cos((turn * Math.PI) / 180) + "%",
+  );
+  const weight = (i) =>
+    a === b ? +(i === a) : i === a ? 1 - f : i === b ? f : 0;
+  const spread = Math.min(boxes[2].width * 0.365, boxes[2].height * 0.95);
+  const relayWeight = weight(2);
+  for (const [id, side] of [
+    ["#otherA", -1],
+    ["#otherC", 1],
+  ]) {
+    const el = $(id);
+    el.style.transform = transform(
+      x + side * spread * relayWeight,
+      y,
+      W * 0.975,
+    );
+    el.style.opacity = clamp((relayWeight - 0.55) / 0.45);
+  }
+  const line = $("#lines");
+  line.style.cssText =
+    "width:" +
+    (spread * 2 - W) +
+    "px;left:" +
+    (x - spread + W / 2) +
+    "px;top:" +
+    y +
+    "px;opacity:" +
+    clamp((relayWeight - 0.85) / 0.15);
+  for (const segment of line.children) segment.style.width = spread - W + "px";
+  const tag = $("#tag");
+  const showTag =
+    ((active === 5 && part === 0) || (active === 3 && place === 0)) && !spin;
+  tag.style.display = showTag ? "flex" : "none";
+  if (showTag) {
+    tag.textContent = active === 5 ? parts[part][3] : "Landmark fix";
+    const tx = x - W * (active === 3 ? 0.21 : 0.18);
+    tag.style.transform = "translate(" + tx + "px," + (y - W * 0.69) + "px)";
+    tag.style.opacity = smooth(clamp((weight(index) - 0.92) / 0.08));
+  }
+  const hero = weight(0) + weight(7);
+  canvas.style.opacity = 0.11 + 0.89 * hero;
+  canvas.style.transform = "translateY(" + -65 * weight(1) + "px)";
+  $(".grid").style.opacity = weight(3) + weight(4) * 0.45 + weight(5) * 0.55;
+  $("#halo").style.transform = "translate(" + x + "px," + y + "px)";
+  const span = narrow ? W * 1.4 : Math.min(W * 1.4, w * 0.33);
+  const rayX = 0.5 * span + 0.21 * W,
+    rayY = 0.69 * W - 0.17 * span;
+  $("#station").style.cssText =
+    "--angle:" +
+    Math.atan2(rayY, rayX) +
+    "rad;--length:" +
+    Math.hypot(rayX, rayY) +
+    "px;left:" +
+    x +
+    "px;top:" +
+    y +
+    "px;opacity:" +
+    (spin ? 0 : smooth(clamp((weight(3) + weight(5) - 0.86) / 0.14))) +
+    ";width:" +
+    span +
+    "px;height:" +
+    span +
+    "px";
+  copies.forEach((el, i) => {
+    const weightHere = weight(i);
+    const opacity = clamp(
+      (weightHere - (i === 2 ? 0.77 : 0.57)) * (i === 2 ? 6 : 3),
+    );
+    const shift =
+      shifts[i] +
+      (reduced.matches || i === 2
+        ? 0
+        : (i === a ? -1 : 1) * (1 - weightHere) * 52);
+    el.style.opacity = opacity;
+    el.style.transform = "translateY(" + shift + "px)";
+    sections[i].inert = i !== index;
+    if (i === 2) {
+      $("#relayDesk").style.transform = el.style.transform;
+      $("#relayDesk").style.opacity = opacity;
+    }
+  });
+}
+function schedule() {
+  if (!update) update = requestAnimationFrame(updateStage);
+}
+
+// Offstage chapters are inert. Navigate to their layout position and let the
+// scroll handler activate them. A gesture always hands control back immediately.
+let jump;
+function cancelJump() {
+  cancelAnimationFrame(jump);
+}
+for (const event of [
+  "wheel",
+  "pointerdown",
+  "touchstart",
+  "keydown",
+  "popstate",
+])
+  addEventListener(event, cancelJump, { passive: true });
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (
+    !link ||
+    event.defaultPrevented ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.altKey ||
+    event.shiftKey ||
+    event.button !== 0
+  )
+    return;
+  const chapter = document.getElementById(link.hash.slice(1));
+  if (!sections.includes(chapter)) return;
+  event.preventDefault();
+  cancelJump();
+  if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+  const from = scrollY,
+    start = performance.now();
+  const duration = Math.min(
+    830,
+    430 + Math.abs(chapter.getBoundingClientRect().top) / 12,
+  );
+  function seek(now) {
+    const t = reduced.matches ? 1 : clamp((now - start) / duration);
+    const end = scrollY + chapter.getBoundingClientRect().top;
+    scrollTo({ top: mix(from, end, smooth(t)), behavior: "instant" });
+    if (t < 1) jump = requestAnimationFrame(seek);
+    else {
+      schedule();
+      jump = requestAnimationFrame(() => {
+        chapter.tabIndex = -1;
+        chapter.focus({ preventScroll: true });
+      });
+    }
+  }
+  jump = requestAnimationFrame(seek);
+});
+function rotateBy(amount) {
+  if (!reduced.matches)
+    rotor.style.transition = "transform .65s cubic-bezier(.22,.65,.3,1)";
+  spin += amount;
+  schedule();
+}
+rotor.ontransitionend = () => (rotor.style.transition = "");
+$("#flip").onclick = () => rotateBy(spin ? -spin : 180);
+rig.onpointerdown = (e) => {
+  if (e.button !== 0 || !e.isPrimary || [2, 4, 6].includes(active)) return;
+  rotor.style.transition = "";
+  drag = { x: e.clientX, start: spin };
+  rig.setPointerCapture(e.pointerId);
+};
+rig.onpointermove = (e) => {
+  if (drag && e.isPrimary) {
+    spin = drag.start + (e.clientX - drag.x) * 0.94;
+    schedule();
+  }
+};
+rig.onlostpointercapture = () => {
+  if (!drag) return;
+  const change = spin - drag.start;
+  const turn =
+    Math.abs(change) < 12
+      ? 0
+      : Math.sign(change) * Math.max(1, Math.round(Math.abs(change) / 180));
+  rotateBy(drag.start + turn * 180 - spin);
+  drag = null;
+};
+addEventListener("scroll", schedule, { passive: true });
+let layoutWidth = innerWidth;
+addEventListener("resize", () => {
+  // Keep the current chapter when rotation changes the stacked layout.
+  if (layoutWidth !== innerWidth && active >= 0) {
+    sections[active].scrollIntoView({ behavior: "instant", block: "start" });
+    layoutWidth = innerWidth;
+  }
+  landscape();
+  schedule();
+});
+reduced.addEventListener("change", schedule);
+document.fonts.ready.then(schedule);
+landscape();
+updateStage();

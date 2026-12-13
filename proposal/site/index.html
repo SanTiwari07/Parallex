@@ -3,44 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <noscript
-      ><style>
-        .open,
-        .spin,
-        .menu,
-        .sim,
-        .modes,
-        .motion svg,
-        .choices .icon,
-        .progress {
-          display: none !important;
-        }
-        .choices button {
-          pointer-events: none;
-        }
-        .choices p {
-          display: block !important;
-        }
-        .hardwareArt .product {
-          margin-bottom: 35px;
-        }
-      </style></noscript
-    >
+    <meta name="theme-color" content="#090909" />
     <title>PARALLAX — Beyond the Reach of Networks</title>
     <meta
       name="description"
-      content="Explore an Android concept for signed, location-aware incident reports during offline campus and industrial drills."
+      content="An iQOO 16 concept for offline incident coordination in controlled drills. Follow a signed spatial report and its returning receipt."
     />
     <link rel="icon" href="assets/mark.svg" />
     <link
       rel="preload"
-      href="assets/inter.woff2"
+      href="assets/unbounded.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=1" />
-    <script src="experience.js?v=1" defer></script>
+    <link rel="stylesheet" href="style.css?v=2" />
+    <link rel="stylesheet" href="device.css" />
+    <script src="experience.js?v=2" defer></script>
   </head>
   <body>
     <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -114,1027 +93,427 @@
         </symbol>
       </defs>
     </svg>
-    <a href="#main" class="skip">Skip to content</a>
     <header>
-      <div class="wrap top">
-        <a class="logo" href="#overview"
-          ><img
-            src="assets/mark.svg"
-            width="35"
-            height="35"
-            alt=""
-          />PARALLAX</a
-        >
-        <nav id="links" aria-label="Main">
-          <a href="#overview">Overview</a><a href="#relay">Relay</a
-          ><a href="#positioning">Positioning</a><a href="#hardware">Hardware</a
-          ><a href="#engineering">Engineering</a><a href="#impact">Impact</a>
-        </nav>
-        <button class="pill open">
-          Explore app
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <use href="#i-up" />
-          </svg></button
-        ><button
-          class="menu"
-          aria-controls="links"
-          aria-expanded="false"
-          aria-label="Menu"
-        >
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <use href="#i-menu" />
-          </svg>
-        </button>
-      </div>
-      <div class="progress"></div>
+      <a class="brand" href="#reveal"
+        ><img src="assets/mark.svg" alt="" />PARALLAX</a
+      >
+      <nav id="nav">
+        <a href="#reveal">Overview</a><a href="#blackout">The drill</a
+        ><a href="#relay">Relay</a><a href="#spatial">Positioning</a
+        ><a href="#compute">On-device AI</a><a href="#hardware">Hardware</a
+        ><a href="#app">App concept</a><a href="#impact">Impact</a>
+      </nav>
+      <a class="outline" href="#app"
+        >Try the app
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-up" /></svg></a
+      ><button
+        id="hamburger"
+        aria-label="Menu"
+        aria-controls="nav"
+        aria-expanded="false"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-menu" />
+        </svg>
+      </button>
     </header>
-    <main id="main">
-      <section id="overview">
-        <div class="terrain" aria-hidden="true">
-          <svg viewBox="0 0 1100 900" preserveAspectRatio="none">
-            <defs>
-              <path
-                id="curve"
-                d="M-250 940C50 870 138 742 248 590S436 566 530 350S748 90 889 152S1010 128 1220 -210"
-              />
-              <path
-                id="curve2"
-                d="M300 1130C330 723 640 848 849 600S1120 478 1300 270"
-              />
-            </defs>
-            <g fill="none" stroke="#719cd7" stroke-width="1">
-              <use
-                href="#curve"
-                transform="translate(-152 -190) scale(1 1.000)"
-              />
-              <use
-                href="#curve"
-                transform="translate(-144 -180) scale(1 1.005)"
-              />
-              <use
-                href="#curve"
-                transform="translate(-136 -170) scale(1 1.010)"
-              />
-              <use
-                href="#curve"
-                transform="translate(-128 -160) scale(1 1.014)"
-              />
-              <use
-                href="#curve"
-                transform="translate(-120 -150) scale(1 1.018)"
-              />
-              <use
-                href="#curve"
-                transform="translate(-112 -140) scale(1 1.023)"
-              />
-              <use
-                href="#curve"
-                transform="translate(-104 -130) scale(1 1.026)"
-              />
-              <use
-                href="#curve"
-                transform="translate(-96 -120) scale(1 1.030)"
-              />
-              <use
-                href="#curve"
-                transform="translate(-88 -110) scale(1 1.033)"
-              />
-              <use
-                href="#curve"
-                transform="translate(-80 -100) scale(1 1.035)"
-              />
-              <use
-                href="#curve"
-                transform="translate(-72 -90) scale(1 1.037)"
-              />
-              <use
-                href="#curve"
-                transform="translate(-64 -80) scale(1 1.039)"
-              />
-              <use
-                href="#curve"
-                transform="translate(-56 -70) scale(1 1.040)"
-              />
-              <use
-                href="#curve"
-                transform="translate(-48 -60) scale(1 1.040)"
-              />
-              <use
-                href="#curve"
-                transform="translate(-40 -50) scale(1 1.040)"
-              />
-              <use
-                href="#curve"
-                transform="translate(-32 -40) scale(1 1.039)"
-              />
-              <use
-                href="#curve"
-                transform="translate(-24 -30) scale(1 1.038)"
-              />
-              <use
-                href="#curve"
-                transform="translate(-16 -20) scale(1 1.036)"
-              />
-              <use href="#curve" transform="translate(-8 -10) scale(1 1.033)" />
-              <use href="#curve" transform="translate(0 0) scale(1 1.030)" />
-              <use href="#curve" transform="translate(8 10) scale(1 1.027)" />
-              <use href="#curve" transform="translate(16 20) scale(1 1.023)" />
-              <use href="#curve" transform="translate(24 30) scale(1 1.019)" />
-              <use href="#curve" transform="translate(32 40) scale(1 1.015)" />
-              <use href="#curve" transform="translate(40 50) scale(1 1.010)" />
-              <use href="#curve" transform="translate(48 60) scale(1 1.006)" />
-              <use href="#curve" transform="translate(56 70) scale(1 1.001)" />
-              <use href="#curve" transform="translate(64 80) scale(1 0.996)" />
-              <use href="#curve" transform="translate(72 90) scale(1 0.991)" />
-              <use href="#curve" transform="translate(80 100) scale(1 0.987)" />
-              <use href="#curve" transform="translate(88 110) scale(1 0.982)" />
-              <use href="#curve" transform="translate(96 120) scale(1 0.978)" />
-              <use
-                href="#curve"
-                transform="translate(104 130) scale(1 0.974)"
-              />
-              <use
-                href="#curve"
-                transform="translate(112 140) scale(1 0.971)"
-              />
-              <use
-                href="#curve"
-                transform="translate(120 150) scale(1 0.968)"
-              />
-              <use
-                href="#curve"
-                transform="translate(128 160) scale(1 0.965)"
-              />
-              <use
-                href="#curve"
-                transform="translate(136 170) scale(1 0.963)"
-              />
-              <use
-                href="#curve"
-                transform="translate(144 180) scale(1 0.961)"
-              />
-              <use
-                href="#curve"
-                transform="translate(152 190) scale(1 0.960)"
-              />
-              <use
-                href="#curve"
-                transform="translate(160 200) scale(1 0.960)"
-              />
-              <use
-                href="#curve"
-                transform="translate(168 210) scale(1 0.960)"
-              />
-              <use
-                href="#curve"
-                transform="translate(176 220) scale(1 0.961)"
-              />
-              <use
-                href="#curve"
-                transform="translate(184 230) scale(1 0.962)"
-              />
-              <use
-                href="#curve"
-                transform="translate(192 240) scale(1 0.964)"
-              />
-              <use href="#curve2" x="0" y="0" />
-              <use href="#curve2" x="6" y="10" />
-              <use href="#curve2" x="12" y="20" />
-              <use href="#curve2" x="18" y="30" />
-              <use href="#curve2" x="24" y="40" />
-              <use href="#curve2" x="30" y="50" />
-              <use href="#curve2" x="36" y="60" />
-              <use href="#curve2" x="42" y="70" />
-              <use href="#curve2" x="48" y="80" />
-              <use href="#curve2" x="54" y="90" />
-              <use href="#curve2" x="60" y="100" />
-              <use href="#curve2" x="66" y="110" />
-              <use href="#curve2" x="72" y="120" />
-              <use href="#curve2" x="78" y="130" />
-              <use href="#curve2" x="84" y="140" />
-              <use href="#curve2" x="90" y="150" />
-              <use href="#curve2" x="96" y="160" />
-              <use href="#curve2" x="102" y="170" />
-              <use href="#curve2" x="108" y="180" />
-              <use href="#curve2" x="114" y="190" />
-              <use href="#curve2" x="120" y="200" />
-              <use href="#curve2" x="126" y="210" />
-              <use href="#curve2" x="132" y="220" />
-              <use href="#curve2" x="138" y="230" />
-            </g>
-          </svg>
+    <div id="world" aria-hidden="true">
+      <canvas id="land"></canvas>
+      <div class="grid"></div>
+      <div id="halo"></div>
+    </div>
+    <div id="theater">
+      <div id="station"></div>
+      <div id="otherA" class="twin" aria-hidden="true"></div>
+      <div id="otherC" class="twin" aria-hidden="true"></div>
+      <div id="lines"><i></i><i></i></div>
+      <div id="rig">
+        <div id="rotor">
+          <div class="frame"></div>
+          <div class="buttons"><b></b><b></b></div>
+          <div class="edgeTop"><i></i><i></i><i></i></div>
+          <div class="rear">
+            <div class="finish"></div>
+            <div class="flash"></div>
+            <div class="camera">
+              <div class="plate">
+                <div class="bracket"></div>
+                <div class="red"></div>
+              </div>
+              <div class="lens lens0">
+                <div class="optics"><i></i></div>
+              </div>
+              <div class="lens lens1">
+                <div class="optics"><i></i></div>
+              </div>
+              <div class="lens lens2">
+                <div class="optics"><i></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="front"><div id="display"></div></div>
         </div>
-        <div class="wrap hero">
-          <div class="intro">
-            <div class="label"><i></i> Offline incident coordination</div>
-            <h1>Beyond the <br />Reach of<br /><em>Networks.</em></h1>
+      </div>
+      <div id="tag"></div>
+    </div>
+    <main>
+      <section id="reveal" class="">
+        <div class="scene">
+          <div class="copy">
+            <div class="kicker"><i></i>iQOO Builders Cup 2026</div>
+            <h1>PARALLAX</h1>
+            <h2>Beyond the Reach <br />of Networks<span>.</span></h2>
             <p>
-              PARALLAX is an Android concept for safety drills. Share
-              location-aware reports across nearby phones, even when internet
-              and GPS drop out.
+              An iQOO 16 concept for safety drills. Relay reports offline, map
+              indoor locations and assess motion with on-device AI.
             </p>
-            <div class="actions">
-              <a class="pill blue" href="#relay" id="seeRelay"
-                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#i-play" />
-                </svg>
-                See the relay</a
-              ><a class="textlink" href="#engineering"
-                >Technical plan
+            <div class="row">
+              <a class="cta" href="#blackout"
+                >Explore the story
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#i-down" /></svg></a
+              ><a class="plain" href="#relay"
+                ><i
+                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#i-play" /></svg></i
+                >See the relay</a
+              >
+            </div>
+          </div>
+          <div class="slot"></div>
+        </div>
+      </section>
+      <section id="blackout" class="right">
+        <div class="scene">
+          <div class="copy">
+            <div class="kicker">02 / The exercise</div>
+            <h2>The signal <br />drops<span>.</span></h2>
+            <p>
+              A marshal finds a missing drill placard in Bay 2. The
+              coordinator’s log is blank. Has the observation reached anyone?
+            </p>
+            <div class="status">
+              <b>A</b><span></span
+              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#i-close" /></svg
+              ><span></span><b>C</b>
+            </div>
+            <small>Field marshal &nbsp; / &nbsp; No direct contact</small>
+            <div class="row">
+              <a class="plain" href="#relay"
+                >Find a path
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                   <use href="#i-arrow" /></svg
               ></a>
             </div>
           </div>
-          <div class="product">
-            <div class="tracks" aria-hidden="true">
-              <svg viewBox="0 0 600 600">
-                <g
-                  stroke="#2067ee"
-                  stroke-width="1.3"
-                  stroke-dasharray="5 6"
-                  fill="none"
-                >
-                  <path
-                    d="M-15 407Q46 402 80 340T252 227M340 440Q456 429 510 337T650 285"
-                  />
-                </g></svg
-              ><i></i><i></i>
-            </div>
-            <div class="stage">
-              <div class="device" aria-hidden="true">
-                <div class="rail"></div>
-                <div class="topedge"><b></b><i></i></div>
-                <div class="side"><i></i><i></i></div>
-                <div class="front">
-                  <div class="display">
-                    <div class="os">
-                      <span>9:41</span
-                      ><span
-                        ><svg
-                          class="icon"
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <use href="#i-signal" /></svg
-                        ><svg
-                          class="icon"
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <use href="#i-wifi" /></svg
-                        ><b></b
-                      ></span>
-                    </div>
-                    <div class="apphead">
-                      <img src="assets/mark.svg" alt="" />PARALLAX
-                      <span>Drill mode</span>
-                    </div>
-                    <div class="mapbg">
-                      <div class="floor">
-                        <svg
-                          class="icon"
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <use href="#i-layers" />
-                        </svg>
-                        Ground floor ⌄
-                      </div>
-                      <div class="compass">N<br />▲</div>
-                    </div>
-                    <div class="sheet">
-                      <i></i><small>INCIDENT REPORT</small
-                      ><strong>Bay 2 <span>•</span> Missing placard</strong>
-                      <p>
-                        <svg
-                          class="icon"
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <use href="#i-pin" />
-                        </svg>
-                        West wing <b>·</b> Manual zone
-                      </p>
-                      <div>
-                        <svg
-                          class="icon"
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <use href="#i-clock" />
-                        </svg>
-                        Pending receipt
-                        <svg
-                          class="icon"
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <use href="#i-chevron" />
-                        </svg>
-                      </div>
-                    </div>
-                    <div class="appnav">
-                      <span
-                        ><svg
-                          class="icon"
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <use href="#i-map" /></svg
-                        >Map</span
-                      ><span
-                        ><svg
-                          class="icon"
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <use href="#i-note" /></svg
-                        >Reports</span
-                      ><span
-                        ><svg
-                          class="icon"
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <use href="#i-team" /></svg
-                        >Team</span
-                      >
-                    </div>
-                  </div>
-                </div>
-                <div class="back">
-                  <div class="island">
-                    <div class="bridge"></div>
-                    <i></i><i></i><i></i>
-                  </div>
-                  <b></b>
-                </div>
-              </div>
-            </div>
-            <button class="spin" aria-label="Rotate handset to rear view">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#i-orbit" />
-              </svg>
-              <span>Drag to rotate</span>
-            </button>
-          </div>
-          <div class="herofoot">
-            <a href="#relay"
-              ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#i-down" />
-              </svg>
-              Scroll to explore</a
-            ><span>Concept interface · Approximate handset</span>
-          </div>
+          <div class="slot"></div>
         </div>
       </section>
-      <section id="relay" class="dark chapter">
-        <div class="wrap">
-          <div class="label">01 &nbsp;/&nbsp; Offline relay</div>
-          <div class="split">
-            <h2>One report.<br />Two journeys.</h2>
-            <p>
-              A marshal spots a missing drill placard in Bay 2. The
-              coordinator’s log is blank. Can another phone carry the
-              observation out and bring proof of storage back?
-            </p>
+      <section id="relay" class="trio">
+        <div class="scene">
+          <div class="copy">
+            <div class="kicker">03 / Offline relay · Simulation</div>
+            <h2>One report. Two journeys<span>.</span></h2>
           </div>
-          <div class="sim" id="sequence">
-            <div class="linehead">
-              <span>Relay simulation · No devices connected</span
-              ><button id="reset">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#i-rotate" />
-                </svg>
-                Restart
-              </button>
+          <div class="slot"></div>
+          <div id="relayDesk">
+            <div class="relayText" aria-live="polite">
+              <b></b>
+              <p></p>
             </div>
-            <div class="network">
-              <div class="peer">
-                <div class="mini">
-                  <span>A</span
-                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#i-pin" /></svg
-                  ><b></b>
-                </div>
-                <strong>Field marshal</strong><small>Draft</small>
-              </div>
-              <div class="edge"></div>
-              <div class="peer">
-                <div class="mini">
-                  <span>B</span
-                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#i-layers" /></svg
-                  ><b></b>
-                </div>
-                <strong>Relay</strong><small>Available</small>
-              </div>
-              <div class="edge"></div>
-              <div class="peer">
-                <div class="mini">
-                  <span>C</span
-                  ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#i-note" /></svg
-                  ><b></b>
-                </div>
-                <strong>Coordinator</strong><small>No report</small>
-              </div>
-            </div>
-            <div class="controls">
-              <div class="steps">
-                <button aria-label="Step 1"></button
-                ><button aria-label="Step 2"></button
-                ><button aria-label="Step 3"></button
-                ><button aria-label="Step 4"></button
-                ><button aria-label="Step 5"></button
-                ><button aria-label="Step 6"></button>
-              </div>
-              <button id="prev" aria-label="Previous step">
+            <div class="row">
+              <button id="prev" class="round" aria-label="Previous step">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                   <use href="#i-left" />
                 </svg></button
-              ><button class="pill" id="next">
-                Next step
+              ><small id="step"></small
+              ><button id="next" class="cta">
+                Next
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#i-arrow" />
+                </svg></button
+              ><button id="restart" class="round" aria-label="Restart relay">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#i-rotate" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="spatial" class="right">
+        <div class="scene">
+          <div class="copy">
+            <div class="kicker">04 / Spatial intelligence</div>
+            <h2>One floor. <br />One shared map<span>.</span></h2>
+            <div class="tabs" id="position">
+              <button>Landmark</button><button>Motion</button
+              ><button>Zone</button>
+            </div>
+            <p id="placeText" aria-live="polite">
+              A printed landmark gives each phone a shared reference. ARCore
+              would align camera motion with the drill plan, without GPS.
+            </p>
+            <small id="placeNote">Camera + visual-inertial tracking</small>
+          </div>
+          <div class="slot"></div>
+        </div>
+      </section>
+      <section id="compute" class="">
+        <div class="scene">
+          <div class="copy">
+            <div class="kicker">05 / On-device AI</div>
+            <h2>Did you move<span>?</span> <br />Or did your phone?</h2>
+            <p>
+              On Snapdragon 8 Elite Extreme Gen 6, we’ll test a small motion
+              model against a step counter. The goal is fewer false steps
+              without missing real ones.
+            </p>
+            <div class="tabs" id="modes">
+              <button>Still</button><button>Walk</button
+              ><button>Disturbed</button><button>Phone only</button>
+            </div>
+            <p id="inference" aria-live="polite"></p>
+            <small>Illustrative signals · CPU first · NPU unverified</small>
+          </div>
+          <div class="slot"></div>
+        </div>
+      </section>
+      <section id="hardware" class="right">
+        <div class="scene">
+          <div class="copy">
+            <div class="kicker">06 / Hardware study</div>
+            <h2>Engineered around <br />iQOO 16<span>.</span></h2>
+            <div id="parts"></div>
+            <div class="spec" aria-live="polite">
+              <b></b>
+              <p></p>
+            </div>
+            <small>Regional specifications · Proposed uses</small>
+          </div>
+          <div class="slot"></div>
+        </div>
+      </section>
+      <section id="app" class="">
+        <div class="scene">
+          <div class="copy">
+            <div class="kicker">07 / Interactive concept</div>
+            <h2>Take the <br />field role<span>.</span></h2>
+            <p>
+              Record the missing placard, reconnect the relay and check what the
+              coordinator’s phone actually saved.
+            </p>
+            <div id="tasks">
+              <button data-panel="map">
+                01 &nbsp; Mission map
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#i-arrow" />
+                </svg></button
+              ><button data-panel="report">
+                02 &nbsp; Report an observation
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#i-arrow" />
+                </svg></button
+              ><button data-panel="network">
+                03 &nbsp; Restore contact
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#i-arrow" />
+                </svg></button
+              ><button data-panel="log">
+                04 &nbsp; Check the receipt
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                   <use href="#i-arrow" />
                 </svg>
               </button>
             </div>
-            <div class="scene" aria-live="polite">
-              <b></b>
-              <p></p>
-            </div>
-            <div class="alternates">
-              <button id="detour" class="textlink">
-                What if B never returns?
-              </button>
-              <button id="compare" class="textlink">
-                Compare simultaneous links
-              </button>
-            </div>
-          </div>
-          <div class="summary">
-            <p>
-              <b>01 · Save locally</b>A signs the observation and keeps a copy.
-            </p>
-            <p>
-              <b>02 · Forward later</b>B carries the report to C between local
-              contacts.
-            </p>
-            <p>
-              <b>03 · Return the receipt</b>Until C’s signed receipt comes back,
-              A sees pending. Storage and human review are separate.
-            </p>
-          </div>
-        </div>
-      </section>
-      <section class="chapter" id="positioning">
-        <div class="wrap duo">
-          <div class="plot" data-view="0" aria-hidden="true">
-            <img src="assets/plan.svg#align" alt="" />
-            <div class="focus">
-              <svg viewBox="0 0 64 64">
-                <path fill="#fff" d="M0 0h64v64H0z" />
-                <path
-                  fill="#143762"
-                  d="M6 6h24v23H6zM36 6h22v10H36zM6 34h10v24H6zM21 36h21v10H21zM46 23h12v35H46zM27 50h12v8H27z"
-                />
-              </svg>
-            </div>
-            <div class="plotTag">Printed landmark</div>
-            <small>Concept · Ground floor</small>
-          </div>
-          <div>
-            <div class="label">02 &nbsp;/&nbsp; Spatial positioning</div>
-            <h2>A shared map<br />without GPS.</h2>
-            <div class="choices" data-group="place">
-              <button aria-expanded="true" aria-controls="place0">
-                <small>01</small>Align the camera<svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <use href="#i-plus" />
-                </svg>
-              </button>
-              <p id="place0">
-                Each participant scans a fixed, known-size image on the wall.
-                ARCore would align each camera view to the shared floor plan.
-              </p>
-              <button aria-expanded="false" aria-controls="place1">
-                <small>02</small>Track with uncertainty<svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <use href="#i-plus" />
-                </svg>
-              </button>
-              <p id="place1">
-                Camera motion and inertial readings support short estimates. As
-                confidence drops, the map shows a wider area. No distance is
-                inferred from signal strength.
-              </p>
-              <button aria-expanded="false" aria-controls="place2">
-                <small>03</small>Fall back to a zone<svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <use href="#i-plus" />
-                </svg>
-              </button>
-              <p id="place2">
-                If tracking fails, the marshal chooses Bay 2. The report records
-                a manual zone without assigning an exact point.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="chapter" id="hardware">
-        <div class="wrap duo">
-          <div>
-            <div class="label">03 &nbsp;/&nbsp; Hardware</div>
-            <h2>Inside the<br />iQOO 16.</h2>
-            <p>
-              One handset would handle the observation, the local estimate and
-              the handoff.
-            </p>
-            <div class="choices" data-group="part">
-              <button aria-expanded="true" aria-controls="part0">
-                <small>01</small>Camera & motion sensors<svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <use href="#i-plus" />
-                </svg>
-              </button>
-              <p id="part0">
-                The rear camera, accelerometer and gyroscope would combine
-                visual features with motion to estimate short movements between
-                landmark fixes.
-              </p>
-              <button aria-expanded="false" aria-controls="part1">
-                <small>02</small>Snapdragon compute<svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <use href="#i-plus" />
-                </svg>
-              </button>
-              <p id="part1">
-                Oryon CPU cores would verify signatures and run the motion
-                model. Adreno would draw the map. Hexagon acceleration depends
-                on device tests.
-              </p>
-              <button aria-expanded="false" aria-controls="part2">
-                <small>03</small>Nearby radios<svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <use href="#i-plus" />
-                </svg>
-              </button>
-              <p id="part2">
-                Nearby Connections would use available Bluetooth and Wi-Fi
-                links. PARALLAX would manage forwarding and retries between
-                those contacts.
-              </p>
-              <button aria-expanded="false" aria-controls="part3">
-                <small>04</small>Local storage<svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <use href="#i-plus" />
-                </svg>
-              </button>
-              <p id="part3">
-                A Room database on local flash would keep signed observations
-                queued through disconnections and app restarts.
-              </p>
-            </div>
-          </div>
-          <div class="hardwareArt">
-            <div class="product">
-              <div class="stage">
-                <div class="device" aria-hidden="true">
-                  <div class="rail"></div>
-                  <div class="topedge"><b></b><i></i></div>
-                  <div class="side"><i></i><i></i></div>
-                  <div class="front">
-                    <div class="display">
-                      <div class="os">
-                        <span>9:41</span
-                        ><span
-                          ><svg
-                            class="icon"
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                          >
-                            <use href="#i-signal" /></svg
-                          ><svg
-                            class="icon"
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                          >
-                            <use href="#i-wifi" /></svg
-                          ><b></b
-                        ></span>
-                      </div>
-                      <div class="apphead">
-                        <img src="assets/mark.svg" alt="" />PARALLAX
-                        <span>Drill mode</span>
-                      </div>
-                      <div class="mapbg">
-                        <div class="floor">
-                          <svg
-                            class="icon"
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                          >
-                            <use href="#i-layers" />
-                          </svg>
-                          Ground floor ⌄
-                        </div>
-                        <div class="compass">N<br />▲</div>
-                      </div>
-                      <div class="sheet">
-                        <i></i><small>INCIDENT REPORT</small
-                        ><strong>Bay 2 <span>•</span> Missing placard</strong>
-                        <p>
-                          <svg
-                            class="icon"
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                          >
-                            <use href="#i-pin" />
-                          </svg>
-                          West wing <b>·</b> Manual zone
-                        </p>
-                        <div>
-                          <svg
-                            class="icon"
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                          >
-                            <use href="#i-clock" />
-                          </svg>
-                          Pending receipt
-                          <svg
-                            class="icon"
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                          >
-                            <use href="#i-chevron" />
-                          </svg>
-                        </div>
-                      </div>
-                      <div class="appnav">
-                        <span
-                          ><svg
-                            class="icon"
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                          >
-                            <use href="#i-map" /></svg
-                          >Map</span
-                        ><span
-                          ><svg
-                            class="icon"
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                          >
-                            <use href="#i-note" /></svg
-                          >Reports</span
-                        ><span
-                          ><svg
-                            class="icon"
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                          >
-                            <use href="#i-team" /></svg
-                          >Team</span
-                        >
-                      </div>
-                    </div>
-                  </div>
-                  <div class="back">
-                    <div class="island">
-                      <div class="bridge"></div>
-                      <i></i><i></i><i></i>
-                    </div>
-                    <b></b>
-                  </div>
-                </div>
-              </div>
-              <button class="spin" aria-label="Rotate handset to front view">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#i-orbit" />
-                </svg>
-                <span>Drag to rotate</span>
-              </button>
-            </div>
-            <div class="hwtag">Rear camera</div>
-            <small>Approximate model · Regional specifications</small>
-          </div>
-        </div>
-      </section>
-      <section id="motion" class="dark chapter">
-        <div class="wrap duo">
-          <div>
-            <div class="label">04 &nbsp;/&nbsp; On-device AI</div>
-            <h2>The phone moved.<br />Did you?</h2>
-            <p>
-              Turning a phone to read a sign can look like a step. We’ll test a
-              small LiteRT model against a rules-based step counter, measuring
-              false steps and missed walks on people and sessions excluded from
-              training.
-            </p>
-          </div>
-          <div class="motion">
-            <div class="linehead">Illustrative motion patterns · Simulated</div>
-            <svg viewBox="0 0 500 150" aria-hidden="true">
-              <path id="wave" />
-            </svg>
-            <div class="modes">
-              <button>Still</button><button>Walking</button
-              ><button>Disturbed</button><button>Phone only</button>
-            </div>
-            <p aria-live="polite">
-              Motion quality can widen uncertainty or suppress suspect steps. It
-              cannot sign a receipt or set priority.
-            </p>
-          </div>
-        </div>
-      </section>
-      <section class="chapter" id="engineering">
-        <div class="wrap">
-          <div class="label">05 &nbsp;/&nbsp; Engineering plan</div>
-          <div class="split">
-            <h2>From observation<br />to evidence.</h2>
-            <p>
-              One signed record keeps the original location, its uncertainty and
-              its author together. A correction creates a new version that needs
-              its own receipt.
-            </p>
-          </div>
-          <div class="flow">
-            <div>
+            <button id="resetApp" class="plain">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#i-scan" />
+                <use href="#i-rotate" />
               </svg>
-              <h3>Capture</h3>
-              <small>ARCore + IMU</small>
-              <p>
-                A landmark estimate or manual zone, confirmed by the marshal.
-              </p>
-            </div>
-            <div>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#i-note" />
-              </svg>
-              <h3>Sign & store</h3>
-              <small>Keystore + Room</small>
-              <p>
-                An enrolled key signs the record. A local transaction saves it
-                with its queue entry.
-              </p>
-            </div>
-            <div>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#i-wifi" />
-              </svg>
-              <h3>Relay</h3>
-              <small>Nearby Cluster</small>
-              <p>
-                Nearby provides direct links. Our app would handle multi-hop
-                forwarding and reject duplicates.
-              </p>
-            </div>
-            <div>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#i-check" />
-              </svg>
-              <h3>Verify</h3>
-              <small>Signed receipt</small>
-              <p>
-                The coordinator signs after saving. The sender checks the signer
-                and exact report digest.
-              </p>
-            </div>
-          </div>
-          <details>
-            <summary>
-              How would you prove a real relay?<svg
-                class="icon"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <use href="#i-plus" />
-              </svg>
-            </summary>
-            <p>
-              Disable the direct A–C app connection. Introduce a new
-              judge-chosen report with B absent, then restore B and trace the
-              same digest and return receipt across three devices. Overlapping
-              links and separate store-and-carry contacts will be measured
-              independently.
-            </p>
-          </details>
-          <details>
-            <summary>
-              What if contact never returns?<svg
-                class="icon"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <use href="#i-plus" />
-              </svg>
-            </summary>
-            <p>
-              The sender keeps the report pending. After the forwarding deadline
-              it shows receipt unknown. No internet is needed during the
-              proposed drill after provisioning, but future local contacts are
-              essential.
-            </p>
-          </details>
-          <details>
-            <summary>
-              Who can read the observation?<svg
-                class="icon"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <use href="#i-plus" />
-              </svg>
-            </summary>
-            <p>
-              Enrolled relays can read shared drill records. The proposed
-              prototype uses synthetic data, in-person device verification and
-              encrypted local fields. It cannot establish that an observation is
-              true or that anyone is safe.
-            </p>
-          </details>
-          <details>
-            <summary>
-              What will the prototype measure?<svg
-                class="icon"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <use href="#i-plus" />
-              </svg>
-            </summary>
-            <p>
-              We plan 30 direct and 30 relay trials, plus 10 interruptions.
-              We’ll report failures, receipt times, wrong zones on marked routes
-              and the effect of running camera tracking, inference and transfer
-              together on battery and heat. No performance results exist yet.
-            </p>
-          </details>
-        </div>
-      </section>
-      <section class="chapter" id="impact">
-        <div class="wrap duo">
-          <div>
-            <div class="label">06 &nbsp;/&nbsp; Real-world impact</div>
-            <h2>Make the debrief<br />count.</h2>
-            <p>
-              Start with industrial safety trainers and campus facilities teams.
-              Could they reconcile a drill faster, with fewer missing
-              observations?
-            </p>
-            <button class="pill blue open">
-              Explore app concept
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#i-up" />
-              </svg>
+              Reset simulation
             </button>
           </div>
-          <ol>
-            <li>
-              <b>Prototype</b>Prove the offline handoff on three Android phones,
-              then compare estimated positions with marked locations.
-            </li>
-            <li>
-              <b>Controlled pilot</b>Compare setup effort, unresolved reports
-              and debrief time against the usual radio log and paper floor plan.
-            </li>
-            <li>
-              <b>Site deployment</b>Test whether organizations would pay for
-              managed drill packs, training and review tools. Demand is
-              unverified.
-            </li>
-          </ol>
+          <div class="slot"></div>
         </div>
       </section>
-      <footer class="dark">
-        <div class="wrap">
-          <a class="logo" href="#overview"
-            ><img
-              src="assets/mark.svg"
-              width="35"
-              height="35"
-              alt=""
-            />PARALLAX</a
-          >
-          <h3>Beyond the Reach of Networks</h3>
-          <p>
-            Round 1 · Open Innovation concept for the iQOO Builders Cup 2026,
-            sponsored by iQOO. Independent proposal. No working Android
-            prototype, measured results or sponsor endorsement.
-          </p>
-          <p>
-            For controlled exercises only. Keep existing emergency services,
-            professional communications and evacuation procedures in place.
-          </p>
-          <div class="sources">
-            References
-            <a
-              href="https://iqoobuilderscup.reskilll.com/terms/"
-              target="_blank"
-              rel="noopener"
-              >Competition terms
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#i-up" /></svg></a
-            ><a
-              href="https://www.iqoo.com/my/products/param/iqoo-16"
-              target="_blank"
-              rel="noopener"
-              >Regional specifications
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#i-up" /></svg></a
-            ><a
-              href="https://developers.google.com/nearby/connections/strategies"
-              target="_blank"
-              rel="noopener"
-              >Nearby Connections
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#i-up" /></svg></a
-            ><a
-              href="https://developers.google.com/ar/devices"
-              target="_blank"
-              rel="noopener"
-              >ARCore
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#i-up" /></svg></a
-            ><a
-              href="https://www.mdpi.com/1424-8220/18/6/1811"
-              target="_blank"
-              rel="noopener"
-              >Motion research
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#i-up" /></svg
-            ></a>
+      <section id="impact" class="right">
+        <div class="scene">
+          <div class="copy">
+            <div class="kicker">08 / Beyond the Cup</div>
+            <h2>Every report <br />accounted for<span>?</span></h2>
+            <p>
+              Start in a campus or industrial training room. Compare unresolved
+              reports, wrong zones and debrief time against the regular radio
+              log and paper plan.
+            </p>
+            <p>
+              Would facilities teams pay for managed drill packs, training and
+              reviews? A repeat pilot is the first test.
+            </p>
+            <div class="row">
+              <button class="cta" data-read>
+                Proof plan
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#i-up" />
+                </svg></button
+              ><a class="plain" href="#reveal"
+                >Replay
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#i-rotate" /></svg
+              ></a>
+            </div>
+            <div class="credit">
+              Built by Shambhavi Patil and Sanskar Tiwari
+            </div>
           </div>
-          <div class="by">
-            Built by Shambhavi Patil and Sanskar Tiwari<a href="#overview"
-              >Back to top ↑</a
-            >
-          </div>
+          <div class="slot"></div>
         </div>
-      </footer>
+      </section>
     </main>
-    <dialog aria-labelledby="appTitle">
-      <div class="modalhead">
-        <b id="appTitle">App concept</b
-        ><button aria-label="Close app concept">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <use href="#i-close" />
-          </svg>
-        </button>
-      </div>
-      <div class="demoApp">
-        <div class="apphead">
-          <img src="assets/mark.svg" alt="" />PARALLAX<span>Drill mode</span>
+    <footer>
+      <div class="index">
+        <b>01</b>
+        <div>
+          <a href="#reveal" aria-label="Chapter 1"></a
+          ><a href="#blackout" aria-label="Chapter 2"></a
+          ><a href="#relay" aria-label="Chapter 3"></a
+          ><a href="#spatial" aria-label="Chapter 4"></a
+          ><a href="#compute" aria-label="Chapter 5"></a
+          ><a href="#hardware" aria-label="Chapter 6"></a
+          ><a href="#app" aria-label="Chapter 7"></a
+          ><a href="#impact" aria-label="Chapter 8"></a>
         </div>
-        <div class="pane"></div>
-        <div class="demoNav">
-          <button data-tab="0">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#i-map" /></svg
-            >Map</button
-          ><button data-tab="1">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#i-note" /></svg
-            >Reports</button
-          ><button data-tab="2">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#i-team" /></svg
-            >Team
-          </button>
-        </div>
+        08
       </div>
-      <div class="modalfoot">
-        <small>Simulation · No devices connected</small
-        ><button id="clear">Reset</button>
-      </div>
+      <button class="plain" id="flip">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-orbit" />
+        </svg>
+        <span>Drag to rotate</span>
+      </button>
+      <button class="plain" data-read>
+        Concept &amp; sources
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-up" />
+        </svg>
+      </button>
+    </footer>
+    <dialog aria-label="Concept and sources">
+      <button class="round" aria-label="Close">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-close" />
+        </svg>
+      </button>
+      <div class="kicker">PARALLAX / Research notes</div>
+      <h2>What needs proof<span>.</span></h2>
+      <p>
+        Independent Round 1 idea for the iQOO Builders Cup 2026, sponsored by
+        iQOO. No endorsement. The handset is an original approximate
+        illustration. Every interaction is simulated. No Android prototype or
+        field results exist yet.
+      </p>
+      <h3>01 / Break the direct link</h3>
+      <p>
+        Give A a new report with the A–C app connection blocked. With B absent,
+        C should receive nothing. Restore B and verify the same signed report at
+        C and a signed storage receipt at A. Test overlapping contacts
+        separately from sequential store-and-forward.
+      </p>
+      <h3>02 / Preserve the evidence</h3>
+      <p>
+        Enrolled Android devices would verify signatures, commit reports to Room
+        and compare missing IDs after reconnecting. Nearby Connections supplies
+        direct links. The app handles forwarding and duplicates. Relays can read
+        shared drill records. A receipt confirms storage, not human review or
+        safety.
+      </p>
+      <h3>03 / Test the motion model</h3>
+      <p>
+        Compare zone errors and false steps on marked routes with and without
+        LiteRT, reserving unseen people for testing. Profile battery, frame time
+        and heat during real workloads. No Q4 or NPU access is assumed.
+      </p>
+      <h3>04 / Respect the limits</h3>
+      <p>
+        Controlled exercises only. Local contact and advance provisioning are
+        required. Keep existing emergency services, radios and evacuation
+        procedures in place.
+      </p>
+      <a
+        href="https://iqoobuilderscup.reskilll.com/terms/"
+        target="_blank"
+        rel="noopener"
+        >Cup rules
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-up" /></svg></a
+      ><a
+        href="https://www.iqoo.com/my/products/param/iqoo-16"
+        target="_blank"
+        rel="noopener"
+        >iQOO 16 · Malaysia
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-up" /></svg></a
+      ><a
+        href="https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-extreme-gen-6-mobile-platform"
+        target="_blank"
+        rel="noopener"
+        >Snapdragon platform
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-up" /></svg></a
+      ><a
+        href="https://developers.google.com/nearby/connections/strategies"
+        target="_blank"
+        rel="noopener"
+        >Nearby Connections
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-up" /></svg></a
+      ><a
+        href="https://developers.google.com/ar/devices"
+        target="_blank"
+        rel="noopener"
+        >ARCore devices
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-up" /></svg></a
+      ><a
+        href="https://www.mdpi.com/1424-8220/18/6/1811"
+        target="_blank"
+        rel="noopener"
+        >Motion research
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#i-up" /></svg
+      ></a>
+      <p>Built by Shambhavi Patil and Sanskar Tiwari</p>
     </dialog>
+    <noscript
+      ><style>
+        #theater,
+        header,
+        footer,
+        .slot,
+        .tabs,
+        button,
+        .status,
+        .row,
+        #tasks,
+        #relayDesk {
+          display: none !important;
+        }
+        section,
+        .scene {
+          height: auto !important;
+          min-height: 0 !important;
+          display: block !important;
+          padding: 24px !important;
+        }
+        .copy {
+          opacity: 1 !important;
+          width: auto !important;
+        }</style
+      >Concept proposal. In a drill, A saves a signed report. B carries it
+      between contacts and C returns a storage receipt through B. Local contact
+      is required. Enable JavaScript for the simulated walkthrough.</noscript
+    >
   </body>
 </html>

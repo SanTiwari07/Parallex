@@ -46,7 +46,7 @@
 
 ## Project status (read this first)
 
-This repository is an **independent Round 1 concept proposal and interactive web walkthrough** for the iQOO Builders Cup 2026 — not a native Android app or endorsed sponsor build.
+This repository is an **independent Round 1 concept proposal and interactive web walkthrough** for the iQOO Builders Cup 2026, not a native Android app or an endorsed sponsor build.
 
 | Layer | State | Evidence |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ Every interactive state in [`proposal/site/experience.js`](proposal/site/experie
 
 ## The scenario
 
-During a controlled building safety drill, a field marshal (**A**) discovers a missing exercise placard in **Bay 2** — inside a network dead zone with no cellular or Wi-Fi infrastructure available.
+During a controlled building safety drill, a field marshal (**A**) discovers a missing exercise placard in **Bay 2**, inside a network dead zone with no cellular or Wi-Fi infrastructure available.
 
 | Challenge | What happens in Bay 2 | Impact on drill coordination |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ During a controlled building safety drill, a field marshal (**A**) discovers a m
 
 ## The solution
 
-PARALLAX proposes an offline store-and-forward Android workflow across enrolled devices: **A** signs a Bay 2 observation locally, transfers a copy to passing participant **B** over local radio, **B** forwards it to coordinator **C** upon contact, and **C** returns a signed storage receipt back through **B** so **A** can cryptographically verify delivery — all without internet access.
+PARALLAX proposes an offline store-and-forward Android workflow across enrolled devices: **A** signs a Bay 2 observation locally, transfers a copy to passing participant **B** over local radio, **B** forwards it to coordinator **C** upon contact, and **C** returns a signed storage receipt back through **B** so **A** can cryptographically verify delivery without internet access.
 
 ---
 
@@ -97,7 +97,7 @@ Marshal **A** spots the missing drill sign in Bay 2. Direct contact to **C** is 
 ### 2 · Six-step store-and-forward relay
 **Marshal (A) ↔ Relay (B) ↔ Coordinator (C)**
 
-Walk through all six states: `Draft` → `Stored` on **B** → `Queued` after link break → `Forwarded` & `Stored` on **C** → `Receipt` carried back by **B** → `Verified` by **A**.
+Walk through all six states: `Draft` -> `Stored` on **B** -> `Queued` after link break -> `Forwarded` & `Stored` on **C** -> `Receipt` carried back by **B** -> `Verified` by **A**.
 
 </td>
 </tr>
@@ -164,22 +164,22 @@ Use the simulated handset screen directly: inspect the **Mission map**, record t
 
 ## Target architecture
 
-> **Planned Round 1 concept — not yet built.** Only the static web walkthrough exists in this repository today; the diagram below captures the proposed Android pipeline described in the site's research notes.
+> **Planned Round 1 concept (not yet built).** Only the static web walkthrough exists in this repository today; the pipeline and validation plan below describe the proposed Android architecture from the walkthrough's research notes.
 
 ```mermaid
 flowchart LR
-    subgraph SENS["On-Device Sensing"]
+    subgraph SENS["On-Device Sensing & Input"]
         CAM["50 MP Camera<br/>ARCore landmark"]
         IMU["IMU<br/>Accel + Gyro"]
         MAN["Manual Zone Tap<br/>Bay 2 fallback"]
     end
     subgraph COMP["Local Compute (Oryon CPU / LiteRT)"]
-        POS["Floor-Plan Alignment<br/>+ Uncertainty"]
-        MOT["Motion Classifier<br/>(NPU optional)"]
+        POS["Floor-Plan Alignment<br/>+ Uncertainty Ring"]
+        MOT["4-Class Motion Filter<br/>(NPU optional)"]
         SIG["Signature Sign & Verify"]
     end
     DB[("Room DB · UFS 4.1<br/>Pending Queue & Receipts")]
-    subgraph RELAY["Nearby Connections (BT + Wi-Fi)"]
+    subgraph RELAY["Nearby Connections (Bluetooth + Wi-Fi)"]
         A["A · Marshal"]
         B["B · Relay"]
         C["C · Coordinator"]
@@ -193,29 +193,63 @@ flowchart LR
     B <-->|"Forward + signed receipt"| C
 ```
 
-Enrolled devices verify signatures, commit reports to Room, and reconcile missing IDs on reconnect. Nearby Connections provides direct peer links while the app handles store-and-forward queuing and deduplication. A returned receipt confirms cryptographic storage on **C**, not human review or scene safety.
+### Store-and-forward state machine
+
+Enrolled phones exchange signed payloads over Google Nearby Connections while the app manages queuing, duplicate suppression, and receipt verification. Notice that a returned receipt proves **storage** of that exact revision on **C**; human review remains `Unknown` until a coordinator acts on it.
+
+| Step | Event | A (Marshal) | B (Relay) | C (Coordinator) | Link state |
+| :-: | --- | --- | --- | --- | --- |
+| 1 | **A marks Bay 2** | `Draft` | `Available` | `No report` | A and B within local range; C unreachable |
+| 2 | **B stores a copy** | `Pending` | `Stored` | `No report` | A signs report; B verifies signature and caches copy |
+| 3 | **The link breaks** | `Pending` | `Queued` | `No report` | B walks away from Bay 2; payload stays queued in Room |
+| 4 | **C saves the report** | `Pending` | `Forwarded` | `Stored` | B meets C, forwards original, and C signs a storage receipt |
+| 5 | **B collects the receipt** | `Pending` | `Receipt` | `Stored` | B carries C's signed receipt back toward Bay 2 |
+| 6 | **A verifies C's receipt** | `Verified` | `Returned` | `Stored` | A confirms C stored that exact revision; human review stays unknown |
+
+### Positioning & compute fallback hierarchy
+
+| Tier | Trigger condition | Localization output | Compute & power policy |
+| --- | --- | --- | --- |
+| **1. Landmark fix** | Printed marker visible to 50 MP camera | ARCore aligns camera pose to the Bay 2 floor plan | Camera active only during fix; closed between fixes |
+| **2. Motion dead-reckoning** | Between visual fixes | Step + turn estimate with widening uncertainty ring | Oryon CPU + LiteRT 4-class filter (`Still`, `Walk`, `Disturbed`, `Phone only`); Hexagon NPU / QNN evaluated against CPU baseline |
+| **3. Manual zone entry** | Tracking lost or thermal limit reached | User taps **Bay 2** directly on the floor plan; exact point left open | Always available; optional tracking and inference pause when hot |
+
+### Planned verification & pilot protocol
+
+The *Concept & sources* notes ([`proposal/site/index.html`](proposal/site/index.html#L398-L483)) define four checks before any field deployment:
+
+1. **Break the direct link:** Give **A** a new report with **A <-> C** blocked and **B** absent, confirming **C** receives nothing; restore **B** and verify the identical signed report at **C** and signed storage receipt at **A**. Test overlapping contacts separately from sequential store-and-forward.
+2. **Preserve the evidence:** Verify signature checks on enrolled devices, durable Room commits before forwarding, and missing-ID reconciliation after reconnect or process restart.
+3. **Test the motion model:** Measure zone error and false-step rates on marked routes with and without LiteRT using unseen participants, while profiling battery drain, frame time, and thermal status under combined radios, sensing, and inference. No Q4 or NPU access is assumed upfront.
+4. **Campus pilot comparison:** Compare missed reports and coordinator review time against existing radio logs while keeping existing emergency services, radios, and evacuation procedures in place.
 
 ---
 
 ## Tech stack
 
-**What is in this repository today**
+### Implemented in this repository
 
-| Technology | Purpose |
-| --- | --- |
-| Static HTML / CSS / vanilla JS | 8-chapter interactive walkthrough and app simulation with zero build step and zero runtime CDN dependencies |
-| CSS 3D transforms ([`device.css`](proposal/site/device.css)) | Interactive iQOO 16 handset model with perimeter-extruded rim (`rim()`), drag-to-rotate, and scroll-interpolated poses |
-| HTML5 `<canvas>` (`landscape()` in [`experience.js`](proposal/site/experience.js)) | Procedural topographic height-field backdrop with fixed design coordinates |
-| Self-hosted fonts & SVGs ([`assets/`](proposal/site/assets/)) | Local `Unbounded` and `Inter` `.woff2` typefaces plus inline SVG sprite icons and the Bay 2 floor plan ([`plan.svg`](proposal/site/assets/plan.svg)) |
-| Vercel ([`vercel.json`](vercel.json)) | Static hosting configuration serving [`proposal/site`](proposal/site) at `/` |
+| Component | Implementation details | Source |
+| --- | --- | --- |
+| **Static web architecture** | Zero-dependency HTML, CSS, and vanilla JavaScript with no build step, no bundler, and zero runtime CDN requests. | [`proposal/site/index.html`](proposal/site/index.html) |
+| **CSS 3D handset model** | 300 x 639 unit chassis mapped to the 76.90 mm width (`perspective: 1550px`, `preserve-3d`). Side walls are extruded along the perimeter via `rim()` rather than stacking solid plates, reducing overdraw. | [`proposal/site/device.css`](proposal/site/device.css), [`experience.js`](proposal/site/experience.js#L190-L223) |
+| **Scroll choreography** | Native scroll position drives smoothstep interpolation across 8 chapters (`#reveal` through `#impact`), coarse-wheel smoothing on desktop stages, pointer-drag rotation with 180° snap, and `requestAnimationFrame` scheduling. | [`proposal/site/experience.js`](proposal/site/experience.js#L674-L1005) |
+| **Procedural canvas backdrop** | Deterministic PRNG (`seed = 777`) draws a 116-line topographic height field and radial glow onto `#land` once at load; only CSS opacity and compositor `translateY` update on scroll. | [`experience.js`](proposal/site/experience.js#L592-L649) |
+| **Self-hosted assets & SVGs** | Local `Unbounded` and `Inter` `.woff2` fonts (with license files), inline `<symbol>` sprite sheet, vector brand mark, and layered Bay 2 architectural floor plan. | [`assets/`](proposal/site/assets/), [`plan.svg`](proposal/site/assets/plan.svg) |
+| **Accessibility & fallbacks** | `inert` on offstage chapters, `aria-live="polite"` status regions, `aria-current="location"`, `aria-pressed` tab groups, Escape/backdrop modal handling, `prefers-reduced-motion` support, and a `<noscript>` summary. | [`index.html`](proposal/site/index.html#L484-L512), [`style.css`](proposal/site/style.css#L933-L1010) |
+| **Hosting configuration** | Static deployment configuration pinning Vercel's output directory to `proposal/site`. | [`vercel.json`](vercel.json) |
 
-**Planned for the proposed Android build (concept only):** Android, Room/SQLite, Google Nearby Connections, ARCore, LiteRT (Oryon CPU baseline; optional Qualcomm QNN on Hexagon NPU).
+### Planned for the native Android build (concept only)
+
+- **Transport:** Google Nearby Connections (Bluetooth + Wi-Fi peer discovery and payload transfer)
+- **Persistence & integrity:** Android Room / SQLite on UFS 4.1 with cryptographic report and receipt signatures
+- **Spatial & motion:** ARCore visual-inertial landmark alignment; LiteRT on Qualcomm Oryon CPU (with optional Hexagon NPU / QNN evaluation)
 
 ---
 
 ## Quick start
 
-**Prerequisites:** Python 3 (or any static file server) and a modern web browser. Everything runs offline once cloned — no `npm install`, build step, or CDN requests are required.
+**Prerequisites:** Python 3 (or any static HTTP server) and a modern web browser. Everything runs completely offline once cloned, with no `npm install`, build toolchain, or external font/script CDNs.
 
 ```bash
 git clone https://github.com/SanTiwari07/Parallex.git
@@ -223,14 +257,16 @@ cd Parallex
 python -m http.server 5173 --bind 127.0.0.1 --directory proposal/site
 ```
 
-Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/) in your browser. Only [`proposal/site`](proposal/site) belongs in the web root (matching [`vercel.json`](vercel.json)).
+Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/) in your browser. Serve [`proposal/site`](proposal/site) as the web root (matching [`vercel.json`](vercel.json)) so relative paths (`style.css`, `device.css`, `experience.js`, and `assets/*`) resolve cleanly.
 
-**Verify the walkthrough:**
-1. Drag the CSS 3D handset or click **Drag to rotate** in the footer.
-2. Scroll to **Relay** and step through all 6 store-and-forward states (`Next` / `Previous` / `Restart`).
-3. Switch **Finding Bay 2 without GPS** between `Landmark`, `Motion`, and `Zone`.
-4. Inspect the 4 illustrative classes in **Was that a step?** (`Still`, `Walk`, `Disturbed`, `Phone only`) and the 11 subsystems in **Inside the iQOO 16**.
-5. Open **Try it as the marshal**: record the Bay 2 observation, simulate **B** meeting **C** under **Restore contact**, verify the returned storage receipt, and click **Reset simulation**.
+### Walkthrough verification checklist
+
+1. **Handset model:** Drag the CSS 3D handset directly or click **Drag to rotate** in the footer to flip between front and rear views.
+2. **Relay simulation:** Scroll to **Relay** and step through all 6 states (`Next`, `Previous`, `Restart`) to watch payloads move across devices **A**, **B**, and **C**.
+3. **Positioning modes:** Under **Finding Bay 2 without GPS**, toggle `Landmark`, `Motion`, and `Zone` and inspect the camera callout and screen overlays.
+4. **Compute & hardware:** Cycle the 4 motion classes in **Was that a step?** (`Still`, `Walk`, `Disturbed`, `Phone only`) and all 11 subsystems in **Inside the iQOO 16**.
+5. **Marshal app simulation:** Under **Try it as the marshal**, tap **Report an observation** -> **Save and queue** -> **Simulate B meeting C** -> **Return receipt to A**, confirm the state reaches `Verified storage`, and click **Reset simulation**.
+6. **Research notes:** Click **Concept & sources** in the footer (or **How we'll test it** in the final chapter) to review the testing protocol and external references, and press `Escape` to close.
 
 ---
 
@@ -238,49 +274,59 @@ Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/) in your browser. Only [`pr
 
 ```
 Parallex/
-├── README.md                           this document
-├── vercel.json                         Vercel config (outputDirectory: "proposal/site")
+├── README.md                           Project documentation and technical overview
+├── vercel.json                         Static deployment config (outputDirectory: "proposal/site")
+├── .gitignore                          Ignores local planning notes, research PDF, and OS files
 ├── assets/
-│   └── screenshots/                    README walkthrough captures
+│   └── screenshots/                    Walkthrough captures for documentation (outside web root)
+│       ├── site_hero.png
+│       ├── site_blackout.png
+│       ├── site_relay.png
+│       ├── site_spatial.png
+│       ├── site_compute.png
+│       ├── site_hardware.png
+│       └── site_app.png
 └── proposal/
-    └── site/                           self-contained static web root
-        ├── index.html                  8-chapter walkthrough + concept & sources modal
-        ├── style.css                   layout, typography, dark/amber theme, responsive rules
-        ├── device.css                  CSS 3D iQOO 16 handset geometry & finish
-        ├── experience.js               scroll choreography, canvas landscape, relay & app state
+    └── site/                           Self-contained static web root
+        ├── index.html                  8-chapter walkthrough, SVG sprites, and research dialog
+        ├── style.css                   Layout grid, dark/amber theme tokens, responsive & motion rules
+        ├── device.css                  CSS 3D iQOO 16 chassis geometry, camera island, and display UI
+        ├── experience.js               Scroll choreography, canvas landscape, relay & app state machine
         └── assets/
-            ├── mark.svg                PARALLAX brand mark
-            ├── plan.svg                Bay 2 floor plan SVG
-            ├── inter.woff2             self-hosted Inter variable font (+ Inter-LICENSE.txt)
-            └── unbounded.woff2         self-hosted Unbounded display font (+ Unbounded-LICENSE.txt)
+            ├── mark.svg                PARALLAX geometric mark
+            ├── plan.svg                Bay 2 architectural floor plan SVG
+            ├── inter.woff2             Self-hosted Inter variable font
+            ├── Inter-LICENSE.txt       Inter font license
+            ├── unbounded.woff2         Self-hosted Unbounded display font
+            └── Unbounded-LICENSE.txt   Unbounded font license
 ```
 
 ---
 
 ## Limitations
 
-- **No native Android build.** There is no Kotlin/Java code, trained model weights, Nearby Connections implementation, or Room database in this repository.
-- **All interactions are simulated in-memory.** Relay transfers, floor-plan alignment, synthetic IMU waves, and storage receipts run purely in client-side JavaScript and reset on reload.
-- **NPU access is unverified.** On-device motion classification assumes Oryon CPU / LiteRT first; Hexagon NPU / QNN and Android Q4/thermal behavior are untested on physical iQOO 16 hardware.
-- **Receipts confirm storage, not review.** A signed receipt proves **C** committed that exact revision; it does not confirm human action or physical safety.
-- **Controlled drills only.** Advance provisioning and local physical contact are required; existing emergency services, radios, and evacuation procedures must stay in place.
-- **No automated tests or CI** are configured.
-- **Competition status.** Keep previews private until iQOO Builders Cup 2026 presentation permissions, naming, imagery, and submission rules are confirmed.
+- **No native Android build:** There is no Kotlin/Java source code, trained LiteRT model file, Nearby Connections implementation, or Room database in this repository.
+- **In-memory simulation only:** Relay transitions, floor-plan overlays, synthetic IMU waveforms, and storage receipts run purely in client-side JavaScript and reset on page reload.
+- **Unverified NPU and thermal behavior:** Motion inference targets Qualcomm Oryon CPU / LiteRT first; Hexagon NPU / QNN compatibility, Q4 access, battery drain, and sustained thermals are untested on physical iQOO 16 hardware. Regional specs (such as `8,300 mAh typical`) follow the Malaysia iQOO 16 specification sheet.
+- **Receipts confirm storage, not review:** A signed receipt proves device **C** committed a specific report revision to local storage; it does not confirm human inspection or physical safety.
+- **Controlled drills only:** Enrolled devices, advance provisioning, and physical contact proximity are required. Existing emergency services, radios, and evacuation procedures must remain active.
+- **No automated tests or CI:** No test runner, linter, or continuous integration workflow is currently configured.
+- **Competition privacy notice:** Keep this preview private until iQOO Builders Cup 2026 presentation permissions, naming, imagery, and submission rules are confirmed.
 
 ---
 
 ## Sources & references
 
-References linked in the walkthrough's *Concept & sources* dialog ([`proposal/site/index.html`](proposal/site/index.html#L439-L481)):
+External references cited in the walkthrough's *Concept & sources* dialog ([`proposal/site/index.html`](proposal/site/index.html#L439-L481)):
 
-| Reference | Scope |
+| Reference | Scope in PARALLAX |
 | --- | --- |
-| [iQOO Builders Cup terms](https://iqoobuilderscup.reskilll.com/terms/) | Competition rules and submission terms |
-| [iQOO 16 · Malaysia specifications](https://www.iqoo.com/my/products/param/iqoo-16) | Regional hardware parameters (camera, display, battery, UFS) |
-| [Snapdragon 8 Elite Extreme Gen 6](https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-extreme-gen-6-mobile-platform) | CPU / GPU / NPU platform reference |
-| [Google Nearby Connections strategies](https://developers.google.com/nearby/connections/strategies) | Offline Bluetooth + Wi-Fi peer transport design |
-| [Google ARCore supported devices](https://developers.google.com/ar/devices) | Visual-inertial landmark tracking reference |
-| [MDPI Sensors 18(6), 1811](https://www.mdpi.com/1424-8220/18/6/1811) | Smartphone IMU motion & pedestrian step research |
+| [iQOO Builders Cup terms](https://iqoobuilderscup.reskilll.com/terms/) | Competition rules, eligibility, and submission guidelines |
+| [iQOO 16 · Malaysia specifications](https://www.iqoo.com/my/products/param/iqoo-16) | Regional hardware baseline (50 MP camera, 6.85″ AMOLED, UFS 4.1, 8,300 mAh battery) |
+| [Snapdragon 8 Elite Extreme Gen 6](https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-extreme-gen-6-mobile-platform) | Oryon CPU, Adreno GPU, and Hexagon NPU platform capabilities |
+| [Google Nearby Connections strategies](https://developers.google.com/nearby/connections/strategies) | Offline Bluetooth and Wi-Fi peer-to-peer transport design |
+| [Google ARCore supported devices](https://developers.google.com/ar/devices) | Visual-inertial tracking and printed landmark alignment assumptions |
+| [MDPI Sensors 18(6), 1811](https://www.mdpi.com/1424-8220/18/6/1811) | Smartphone IMU motion classification and pedestrian step research |
 
 ---
 

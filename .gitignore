@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+/planning/
+/PARALLAX_Deep_Technology_Research_Report.pdf

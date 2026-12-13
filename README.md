@@ -17,7 +17,7 @@
 
 **iQOO Builders Cup 2026** · Round 1 Concept · Built by **Shambhavi Patil** & **Sanskar Tiwari**
 
-[Quick start](#quick-start) · [Walkthrough](#a-drill-without-signal) · [Hardware roles](#inside-the-iqoo-16) · [Target architecture](#target-architecture) · [Limitations](#limitations)
+[Live preview](https://parallex-iqoo.vercel.app/) · [Walkthrough](#a-drill-without-signal) · [Hardware roles](#inside-the-iqoo-16) · [Target architecture](#target-architecture) · [Sources](#sources--references)
 
 <br/>
 
@@ -36,9 +36,6 @@
 - [Inside the iQOO 16](#inside-the-iqoo-16)
 - [Target architecture](#target-architecture)
 - [Tech stack](#tech-stack)
-- [Quick start](#quick-start)
-- [Project structure](#project-structure)
-- [Limitations](#limitations)
 - [Sources & references](#sources--references)
 - [Team](#team)
 
@@ -50,10 +47,10 @@ This repository is an **independent Round 1 concept proposal and interactive web
 
 | Layer | State | Evidence |
 | --- | --- | --- |
-| Interactive walkthrough website: 8-chapter scroll-driven CSS 3D iQOO 16, procedural canvas topography, 6-step relay simulation, spatial/motion/hardware explorers, and interactive marshal app concept | **Implemented, simulated** | [`proposal/site/`](proposal/site/) |
+| Interactive walkthrough website: 8-chapter scroll-driven CSS 3D iQOO 16, procedural canvas topography, 6-step relay simulation, spatial/motion/hardware explorers, and interactive marshal app concept | **Implemented, simulated** | [Live preview](https://parallex-iqoo.vercel.app/) · [`proposal/site/`](proposal/site/) |
 | Native Android app: Nearby Connections peer relay, ARCore landmark alignment, LiteRT motion model, Room queue, signature verification | **Planned**: proposed, not yet built | [Concept & sources modal](proposal/site/index.html#L398-L483) |
 
-Every interactive state in [`proposal/site/experience.js`](proposal/site/experience.js) is **simulated in vanilla JavaScript** (`story` 6-step relay, synthetic IMU waveforms in `chip()`, hardware schematics in `hardwareView()`, and in-memory state `saved`, `linked`, `received`, `tracking`). No real device links, sensor streams, accounts, or persistent storage are used, and the handset exterior is an original CSS 3D approximation (no manufacturer photos are bundled). Keep this preview private until competition presentation permissions, naming, imagery, and submission requirements are confirmed.
+Every interactive state in [`proposal/site/experience.js`](proposal/site/experience.js) is **simulated in vanilla JavaScript** (`story` 6-step relay, synthetic IMU waveforms in `chip()`, hardware schematics in `hardwareView()`, and in-memory state `saved`, `linked`, `received`, `tracking`). No real device links, sensor streams, accounts, or persistent storage are used, and the handset exterior is an original CSS 3D approximation (no manufacturer photos are bundled).
 
 ---
 
@@ -237,81 +234,13 @@ The *Concept & sources* notes ([`proposal/site/index.html`](proposal/site/index.
 | **Procedural canvas backdrop** | Deterministic PRNG (`seed = 777`) draws a 116-line topographic height field and radial glow onto `#land` once at load; only CSS opacity and compositor `translateY` update on scroll. | [`experience.js`](proposal/site/experience.js#L592-L649) |
 | **Self-hosted assets & SVGs** | Local `Unbounded` and `Inter` `.woff2` fonts (with license files), inline `<symbol>` sprite sheet, vector brand mark, and layered Bay 2 architectural floor plan. | [`assets/`](proposal/site/assets/), [`plan.svg`](proposal/site/assets/plan.svg) |
 | **Accessibility & fallbacks** | `inert` on offstage chapters, `aria-live="polite"` status regions, `aria-current="location"`, `aria-pressed` tab groups, Escape/backdrop modal handling, `prefers-reduced-motion` support, and a `<noscript>` summary. | [`index.html`](proposal/site/index.html#L484-L512), [`style.css`](proposal/site/style.css#L933-L1010) |
-| **Hosting configuration** | Static deployment configuration pinning Vercel's output directory to `proposal/site`. | [`vercel.json`](vercel.json) |
+| **Hosting & live deployment** | Static deployment configuration pinning Vercel's output directory to `proposal/site`, published at [parallex-iqoo.vercel.app](https://parallex-iqoo.vercel.app/). | [`vercel.json`](vercel.json) |
 
 ### Planned for the native Android build (concept only)
 
 - **Transport:** Google Nearby Connections (Bluetooth + Wi-Fi peer discovery and payload transfer)
 - **Persistence & integrity:** Android Room / SQLite on UFS 4.1 with cryptographic report and receipt signatures
 - **Spatial & motion:** ARCore visual-inertial landmark alignment; LiteRT on Qualcomm Oryon CPU (with optional Hexagon NPU / QNN evaluation)
-
----
-
-## Quick start
-
-**Prerequisites:** Python 3 (or any static HTTP server) and a modern web browser. Everything runs completely offline once cloned, with no `npm install`, build toolchain, or external font/script CDNs.
-
-```bash
-git clone https://github.com/SanTiwari07/Parallex.git
-cd Parallex
-python -m http.server 5173 --bind 127.0.0.1 --directory proposal/site
-```
-
-Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/) in your browser. Serve [`proposal/site`](proposal/site) as the web root (matching [`vercel.json`](vercel.json)) so relative paths (`style.css`, `device.css`, `experience.js`, and `assets/*`) resolve cleanly.
-
-### Walkthrough verification checklist
-
-1. **Handset model:** Drag the CSS 3D handset directly or click **Drag to rotate** in the footer to flip between front and rear views.
-2. **Relay simulation:** Scroll to **Relay** and step through all 6 states (`Next`, `Previous`, `Restart`) to watch payloads move across devices **A**, **B**, and **C**.
-3. **Positioning modes:** Under **Finding Bay 2 without GPS**, toggle `Landmark`, `Motion`, and `Zone` and inspect the camera callout and screen overlays.
-4. **Compute & hardware:** Cycle the 4 motion classes in **Was that a step?** (`Still`, `Walk`, `Disturbed`, `Phone only`) and all 11 subsystems in **Inside the iQOO 16**.
-5. **Marshal app simulation:** Under **Try it as the marshal**, tap **Report an observation** -> **Save and queue** -> **Simulate B meeting C** -> **Return receipt to A**, confirm the state reaches `Verified storage`, and click **Reset simulation**.
-6. **Research notes:** Click **Concept & sources** in the footer (or **How we'll test it** in the final chapter) to review the testing protocol and external references, and press `Escape` to close.
-
----
-
-## Project structure
-
-```
-Parallex/
-├── README.md                           Project documentation and technical overview
-├── vercel.json                         Static deployment config (outputDirectory: "proposal/site")
-├── .gitignore                          Ignores local planning notes, research PDF, and OS files
-├── assets/
-│   └── screenshots/                    Walkthrough captures for documentation (outside web root)
-│       ├── site_hero.png
-│       ├── site_blackout.png
-│       ├── site_relay.png
-│       ├── site_spatial.png
-│       ├── site_compute.png
-│       ├── site_hardware.png
-│       └── site_app.png
-└── proposal/
-    └── site/                           Self-contained static web root
-        ├── index.html                  8-chapter walkthrough, SVG sprites, and research dialog
-        ├── style.css                   Layout grid, dark/amber theme tokens, responsive & motion rules
-        ├── device.css                  CSS 3D iQOO 16 chassis geometry, camera island, and display UI
-        ├── experience.js               Scroll choreography, canvas landscape, relay & app state machine
-        └── assets/
-            ├── mark.svg                PARALLAX geometric mark
-            ├── plan.svg                Bay 2 architectural floor plan SVG
-            ├── inter.woff2             Self-hosted Inter variable font
-            ├── Inter-LICENSE.txt       Inter font license
-            ├── unbounded.woff2         Self-hosted Unbounded display font
-            └── Unbounded-LICENSE.txt   Unbounded font license
-```
-
----
-
-## Limitations
-
-- **No native Android build:** There is no Kotlin/Java source code, trained LiteRT model file, Nearby Connections implementation, or Room database in this repository.
-- **In-memory simulation only:** Relay transitions, floor-plan overlays, synthetic IMU waveforms, and storage receipts run purely in client-side JavaScript and reset on page reload.
-- **Unverified NPU and thermal behavior:** Motion inference targets Qualcomm Oryon CPU / LiteRT first; Hexagon NPU / QNN compatibility, Q4 access, battery drain, and sustained thermals are untested on physical iQOO 16 hardware. Regional specs (such as `8,300 mAh typical`) follow the Malaysia iQOO 16 specification sheet.
-- **Receipts confirm storage, not review:** A signed receipt proves device **C** committed a specific report revision to local storage; it does not confirm human inspection or physical safety.
-- **Controlled drills only:** Enrolled devices, advance provisioning, and physical contact proximity are required. Existing emergency services, radios, and evacuation procedures must remain active.
-- **No automated tests or CI:** No test runner, linter, or continuous integration workflow is currently configured.
-- **Competition privacy notice:** Keep this preview private until iQOO Builders Cup 2026 presentation permissions, naming, imagery, and submission rules are confirmed.
 
 ---
 

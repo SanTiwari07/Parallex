@@ -1,0 +1,233 @@
+[
+  {
+    "token_idx": 0,
+    "text": "Can",
+    "start": 0.25,
+    "end": 0.43,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 1,
+    "text": "on",
+    "start": 0.43,
+    "end": 0.71,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 2,
+    "text": "device",
+    "start": 0.71,
+    "end": 1.0699999999999998,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 3,
+    "text": "A",
+    "start": 1.0699999999999998,
+    "end": 1.48,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 4,
+    "text": "I",
+    "start": 1.48,
+    "end": 1.8900000000000001,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 5,
+    "text": "tell",
+    "start": 1.8900000000000001,
+    "end": 2.35,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 6,
+    "text": "the",
+    "start": 2.35,
+    "end": 2.49,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 7,
+    "text": "difference?",
+    "start": 2.49,
+    "end": 2.83,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 8,
+    "text": "We'll",
+    "start": 3.44,
+    "end": 3.6,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 9,
+    "text": "compare",
+    "start": 3.6,
+    "end": 3.94,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 10,
+    "text": "it",
+    "start": 3.94,
+    "end": 4.16,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 11,
+    "text": "with",
+    "start": 4.16,
+    "end": 4.42,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 12,
+    "text": "simple",
+    "start": 4.42,
+    "end": 4.76,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 13,
+    "text": "rules.",
+    "start": 4.76,
+    "end": 5.12,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 14,
+    "text": "We",
+    "start": 5.73,
+    "end": 5.8500000000000005,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 15,
+    "text": "plan",
+    "start": 5.8500000000000005,
+    "end": 6.11,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 16,
+    "text": "to",
+    "start": 6.11,
+    "end": 6.3100000000000005,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 17,
+    "text": "test",
+    "start": 6.3100000000000005,
+    "end": 6.53,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 18,
+    "text": "the",
+    "start": 6.53,
+    "end": 6.73,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 19,
+    "text": "relay",
+    "start": 6.73,
+    "end": 6.99,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 20,
+    "text": "on",
+    "start": 6.99,
+    "end": 7.2700000000000005,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 21,
+    "text": "three",
+    "start": 7.2700000000000005,
+    "end": 7.510000000000001,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 22,
+    "text": "phones,",
+    "start": 7.510000000000001,
+    "end": 7.950000000000001,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 23,
+    "text": "measure",
+    "start": 8.41,
+    "end": 8.59,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 24,
+    "text": "position",
+    "start": 8.59,
+    "end": 9.01,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 25,
+    "text": "error,",
+    "start": 9.01,
+    "end": 9.33,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 26,
+    "text": "and",
+    "start": 9.33,
+    "end": 10.030000000000001,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 27,
+    "text": "benchmark",
+    "start": 10.030000000000001,
+    "end": 10.370000000000001,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 28,
+    "text": "the",
+    "start": 10.370000000000001,
+    "end": 10.71,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 29,
+    "text": "model",
+    "start": 10.71,
+    "end": 10.95,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 30,
+    "text": "on",
+    "start": 10.95,
+    "end": 11.13,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 31,
+    "text": "the",
+    "start": 11.13,
+    "end": 11.25,
+    "source": "aligned"
+  },
+  {
+    "token_idx": 32,
+    "text": "device.",
+    "start": 11.25,
+    "end": 11.510000000000002,
+    "source": "aligned"
+  }
+]

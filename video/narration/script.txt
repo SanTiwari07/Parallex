@@ -1,0 +1,9 @@
+One floor underground, the internet drops out. Can everyone still see what's happening?
+This is Parallax. An Android concept designed around the eye koo sixteen.
+During a campus drill, a marshal spots a missing sign in bay two. The coordinator is out of range. How do you know the report got through?
+The marshal's phone signs and saves the report. A nearby phone takes a copy, then carries it across the building. When it meets the coordinator's phone, it passes the report along. Delivery stays pending until a signed receipt makes the return trip.
+But where is bay two? Each camera scans the same printed marker to align the floor plan. Steps and turns give a rough position. As uncertainty grows, scan again, or choose the zone by hand.
+Here's why the phone matters. The Snapdragon processor handles sensor data and checks signatures, while the graphics processor draws the map. Turn the phone without taking a step. Could a local motion model catch that difference? We'd test it against simple rules.
+Join the drill. Scan the marker and check who's nearby. Select bay two and save the missing sign. Watch what changes when the relay returns. The receipt confirms storage. Human review is separate.
+From campus drills to factory inspections, teams could compare records after a shift. We'd test the relay on three phones, measure position error, and benchmark the model on the device.
+Parallax. Beyond the reach of networks.

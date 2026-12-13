@@ -1,0 +1,62 @@
+{
+  "exports/PARALLAX_Demo_QR_1080p.mp4": {
+    "bytes": 84020738,
+    "width": 1920,
+    "frames": 3420,
+    "fps": 30,
+    "seconds": 114,
+    "sha256": "a2b010f02b8c038dd21fab87510f9fbdf91ff240cf3df06b943903aca9fc895c",
+    "audio": {
+      "I": -16.1,
+      "Peak": -3.9
+    },
+    "qr_frames": [
+      3240,
+      3300,
+      3360,
+      3419
+    ],
+    "qr_target": "https://parallex-iqoo.vercel.app/",
+    "qr_detect_scale": 1
+  },
+  "exports/PARALLAX_Demo_QR_4K.mp4": {
+    "bytes": 377510091,
+    "width": 3840,
+    "frames": 3420,
+    "fps": 30,
+    "seconds": 114,
+    "sha256": "6222a284873e9aa831daf1311b55724c0924d76d36d56e63d7060580734f41a5",
+    "audio": {
+      "I": -16.1,
+      "Peak": -3.9
+    },
+    "qr_frames": [
+      3240,
+      3300,
+      3360,
+      3419
+    ],
+    "qr_target": "https://parallex-iqoo.vercel.app/",
+    "qr_detect_scale": 1
+  },
+  "preview/PARALLAX_Demo_QR_540p.mp4": {
+    "bytes": 9330704,
+    "width": 960,
+    "frames": 3420,
+    "fps": 30,
+    "seconds": 114,
+    "sha256": "0b6c365c428d420f4e35668f1446bce8cb019c67de0b6f14388224b812aa9ddd",
+    "audio": {
+      "I": -16.1,
+      "Peak": -3.9
+    },
+    "qr_frames": [
+      3240,
+      3300,
+      3360,
+      3419
+    ],
+    "qr_target": "https://parallex-iqoo.vercel.app/",
+    "qr_detect_scale": 2
+  }
+}

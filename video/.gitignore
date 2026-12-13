@@ -1,0 +1,15 @@
+node_modules/
+work/
+__pycache__/
+narration/*/log.txt
+.DS_Store
+
+# Generated media stays local. Regenerate with the scripts in this folder
+# (audio.py, render.py, finish.py) or download the exports from the release.
+exports/
+preview/
+storyboard/
+audio/
+public/
+**/*.wav
+**/*.mp3

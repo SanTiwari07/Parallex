@@ -1,0 +1,151 @@
+1
+00:00:00,250 --> 00:00:01,320
+One floor underground,
+
+2
+00:00:01,690 --> 00:00:02,960
+the internet drops out.
+
+3
+00:00:03,300 --> 00:00:05,270
+Can everyone still see what's happening?
+
+4
+00:00:05,800 --> 00:00:06,830
+This is Parallax.
+
+5
+00:00:07,150 --> 00:00:10,300
+An Android concept designed
+around the eye koo sixteen.
+
+6
+00:00:10,780 --> 00:00:15,110
+During a campus drill, a marshal
+spots a missing sign in bay two.
+
+7
+00:00:15,520 --> 00:00:17,250
+The coordinator is out of range.
+
+8
+00:00:17,720 --> 00:00:19,430
+How do you know the report got through?
+
+9
+00:00:19,790 --> 00:00:22,680
+The marshal's phone signs
+and saves the report.
+
+10
+00:00:23,070 --> 00:00:26,740
+A nearby phone takes a copy, then
+carries it across the building.
+
+11
+00:00:27,150 --> 00:00:30,680
+When it meets the coordinator's
+phone, it passes the report along.
+
+12
+00:00:31,120 --> 00:00:35,170
+Delivery stays pending until a
+signed receipt makes the return trip.
+
+13
+00:00:35,500 --> 00:00:36,810
+But where is bay two?
+
+14
+00:00:37,180 --> 00:00:41,230
+Each camera scans the same printed
+marker to align the floor plan.
+
+15
+00:00:41,690 --> 00:00:43,640
+Steps and turns give a rough position.
+
+16
+00:00:44,140 --> 00:00:45,490
+As uncertainty grows,
+
+17
+00:00:45,920 --> 00:00:48,510
+scan again, or choose the zone by hand.
+
+18
+00:00:48,810 --> 00:00:50,140
+Here's why the phone matters.
+
+19
+00:00:50,610 --> 00:00:54,620
+The Snapdragon processor handles
+sensor data and checks signatures,
+
+20
+00:00:55,070 --> 00:00:57,300
+while the graphics
+processor draws the map.
+
+21
+00:00:57,660 --> 00:00:59,790
+Turn the phone without taking a step.
+
+22
+00:01:00,180 --> 00:01:02,790
+Could a local motion model
+catch that difference?
+
+23
+00:01:03,220 --> 00:01:05,190
+We'd test it against simple rules.
+
+24
+00:01:05,700 --> 00:01:06,510
+Join the drill.
+
+25
+00:01:06,960 --> 00:01:09,230
+Scan the marker and check who's nearby.
+
+26
+00:01:09,760 --> 00:01:12,690
+Select bay two and save the missing sign.
+
+27
+00:01:13,030 --> 00:01:15,340
+Watch what changes when the relay returns.
+
+28
+00:01:15,900 --> 00:01:17,410
+The receipt confirms storage.
+
+29
+00:01:17,940 --> 00:01:19,570
+Human review is separate.
+
+30
+00:01:20,090 --> 00:01:24,950
+From campus drills to factory inspections,
+teams could compare records after a
+
+31
+00:01:24,950 --> 00:01:25,400
+shift.
+
+32
+00:01:25,730 --> 00:01:30,330
+We'd test the relay on three phones, measure
+position error, and benchmark the model
+
+33
+00:01:30,330 --> 00:01:31,080
+on the device.
+
+34
+00:01:31,540 --> 00:01:32,130
+Parallax.
+
+35
+00:01:32,700 --> 00:01:34,250
+Beyond the reach of networks.

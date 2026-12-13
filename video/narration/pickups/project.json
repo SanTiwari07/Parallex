@@ -1,0 +1,14 @@
+{
+  "script": "Can on device A I tell the difference? We'll compare it with simple rules. We plan to test the relay on three phones, measure position error, and benchmark the model on the device.",
+  "voice": {
+    "engine": "chatterbox",
+    "voice_id": "sanskar-tiwari-good-voice",
+    "speed": 1.0,
+    "energy": 0.35
+  },
+  "target_seconds": null,
+  "speed": 1.0,
+  "pause_scale": 1.0,
+  "duration": 12.34,
+  "target_met": null
+}

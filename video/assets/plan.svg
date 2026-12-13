@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 520">
+<style>
+#align:target ~ .incident,#zone:target ~ .incident,#estimate:target ~ .incident,
+#zone:target ~ g .trail,#align:target ~ g .trail { display:none }
+</style>
+<g id="align"/><g id="estimate"/><g id="zone"/>
+<defs>
+ <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path fill="none" stroke="#728ba6" opacity=".17" d="M0 16V0H16"/></pattern>
+ <pattern id="hatch" width="9" height="9" patternTransform="rotate(38)" patternUnits="userSpaceOnUse"><path stroke="#467ffa" stroke-width="2" opacity=".33" d="M0 0V9"/></pattern>
+ <pattern id="stairs" width="6" height="5" patternUnits="userSpaceOnUse"><path stroke="#9daec2" stroke-width="2" d="M0 0H6"/></pattern>
+ <g id="rack" fill="#d8e2eb" stroke="#a7b7c9"><rect width="16" height="64" rx="1"/><path d="M0 16H16M0 32H16M0 48H16"/></g>
+ <g id="door" fill="none" stroke="#9caec2"><path d="M0 0V-22A22 22 0 0 1 22 0"/></g>
+</defs>
+<rect width="440" height="520" fill="#edf2f8"/><rect width="440" height="520" fill="url(#grid)"/>
+<g transform="rotate(-12 220 260)">
+<path d="M-15 88H418V449H-15Z" fill="white" stroke="#c0cedc" stroke-width="14"/>
+<path d="M-15 88H418V449H-15Z" fill="#fafcff" stroke="#6b829b" stroke-width="5"/>
+<path fill="#dceaff" d="M162 160H342V282H162Z"/><path fill="url(#hatch)" stroke="#3978f6" stroke-width="2" d="M162 160H342V282H162Z"/>
+<path fill="#e3eaf2" d="M-15 282H418V335H-15zM108 88H162V282H108zM342 88H418V282H342z"/>
+<path fill="none" stroke="#788ea6" stroke-width="4" d="M-15 282H35m22 0h51V88M162 88V282H223m42 0H342V88M162 160H242m22 0h78M-15 335H80m22 0h93v114m0-114h72m22 0H418M108 190H70m-22 0h-63M322 335v114M-15 400H44m22 0h60v-65M346 215h72"/>
+<g fill="#718297"><path d="M104 278h9v9h-9zM158 278h9v9h-9zM338 278h9v9h-9zM190 331h9v9h-9zM318 331h9v9h-9z"/></g>
+<use href="#door" x="35" y="282"/><use href="#door" x="48" y="190"/><use href="#door" x="242" y="160"/>
+<g transform="translate(0 670) scale(1 -1)"><use href="#door" x="80" y="335"/><use href="#door" x="267" y="335"/></g>
+<use href="#rack" x="10" y="103"/><use href="#rack" x="42" y="103"/><use href="#rack" x="74" y="103"/>
+<use href="#rack" transform="translate(309 103) rotate(90)"/><use href="#rack" transform="translate(309 130) rotate(90)"/>
+<use href="#rack" transform="translate(237 103) rotate(90)"/><use href="#rack" transform="translate(237 130) rotate(90)"/>
+<rect x="344" y="92" width="71" height="120" fill="url(#stairs)"/><rect x="130" y="338" width="61" height="108" fill="url(#stairs)"/>
+<g stroke="#b7c7d5" fill="#e2eaf3"><rect x="338" y="356" width="60" height="66"/><rect x="211" y="348" width="30" height="74"/><rect x="7" y="350" width="55" height="34"/><rect x="12" y="234" width="81" height="34"/></g>
+<g font-family="Arial,sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#596b81"><text x="49" y="220">BAY 1</text><text x="273" y="395">OFFICE</text><text x="378" y="248">EXIT</text><text x="250" y="260" fill="#124eb2" font-size="16">BAY 2</text></g>
+<g class="trail"><path fill="none" stroke="#175eed" stroke-dasharray="6 7" stroke-linecap="round" stroke-width="4" d="M-30 307H135V220"/>
+<circle cx="135" cy="220" r="43" fill="#1760ff" fill-opacity=".12" stroke="#2765ff" stroke-dasharray="4 4"/>
+<circle cx="135" cy="220" r="21" fill="#1760ff" opacity=".18"/><circle cx="135" cy="220" r="11" fill="#1559ed" stroke="white" stroke-width="4"/>
+<path d="M126 202l9-14 9 14z" fill="#1559ed"/>
+</g>
+</g><g class="incident" transform="translate(244 163)"><ellipse cx="0" cy="51" rx="14" ry="5" fill="#865a24" opacity=".22"/><path fill="#ff791e" stroke="white" stroke-width="3" d="M0 53Q-26 27-26 14a26 26 0 0 1 52 0Q26 27 0 53Z"/><path stroke="white" stroke-linecap="round" stroke-width="5" d="M0 2V15m0 8v1"/></g>
+</svg>

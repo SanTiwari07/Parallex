@@ -1,0 +1,171 @@
+{
+  "cues": 42,
+  "max_cps": 20.37,
+  "exports": {
+    "PARALLAX_Demo_1080p.mp4": {
+      "sha256": "8076019faadc5e6bafc7a7d5786338cf186d71e1f2472bd31b24cc2981932530",
+      "bytes": 107492264,
+      "decoded": 3420,
+      "audio": {
+        "I": -16.1,
+        "LRA": 3.0,
+        "Peak": -4.7
+      },
+      "minimum_frame_highlight": 188,
+      "video": {
+        "codec_name": "h264",
+        "profile": "High",
+        "width": 1920,
+        "height": 1080,
+        "duration": "114.000000",
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "bit_rate": "7317182"
+      },
+      "audio_format": {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "duration": "114.000000",
+        "bit_rate": "217147"
+      }
+    },
+    "PARALLAX_Demo_4K.mp4": {
+      "sha256": "5f6f344b32fa3cb1538c75836aa9d8e8bb9c248b53189e3217b6adf3cf49bab4",
+      "bytes": 415271706,
+      "decoded": 3420,
+      "audio": {
+        "I": -16.1,
+        "LRA": 3.0,
+        "Peak": -4.7
+      },
+      "minimum_frame_highlight": 180,
+      "video": {
+        "codec_name": "h264",
+        "profile": "High",
+        "width": 3840,
+        "height": 2160,
+        "duration": "114.000000",
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "bit_rate": "28915753"
+      },
+      "audio_format": {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "duration": "114.000000",
+        "bit_rate": "217147"
+      }
+    },
+    "PARALLAX_Demo_No_Captions.mp4": {
+      "sha256": "107956782872660837edc7cc4bd5ab85a4e9a0e436112cb3393f676bde541c84",
+      "bytes": 107963851,
+      "decoded": 3420,
+      "audio": {
+        "I": -16.1,
+        "LRA": 3.0,
+        "Peak": -4.7
+      },
+      "minimum_frame_highlight": 188,
+      "video": {
+        "codec_name": "h264",
+        "profile": "High",
+        "width": 1920,
+        "height": 1080,
+        "duration": "114.000000",
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "bit_rate": "7350279"
+      },
+      "audio_format": {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "duration": "114.000000",
+        "bit_rate": "217147"
+      }
+    },
+    "PARALLAX_Demo_No_Voice.mp4": {
+      "sha256": "e7276cbb17940ab061bb5e7eab8b068036336f73233a81eaf13d8985b9738e82",
+      "bytes": 107478828,
+      "decoded": 3420,
+      "audio": {
+        "I": -19.7,
+        "LRA": 4.7,
+        "Peak": -3.5
+      },
+      "minimum_frame_highlight": 188,
+      "video": {
+        "codec_name": "h264",
+        "profile": "High",
+        "width": 1920,
+        "height": 1080,
+        "duration": "114.000000",
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "bit_rate": "7317182"
+      },
+      "audio_format": {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "duration": "114.000000",
+        "bit_rate": "216204"
+      }
+    }
+  },
+  "open_caption_centres_checked": 42,
+  "files": {
+    "thumbnail/PARALLAX_Thumbnail.png": "e37e830dc5087962fe2460157a8b69bc27729ca4a103053a7faf6df0ff3fafcd",
+    "thumbnail/PARALLAX_Thumbnail_1280x720.png": "afc36ec05c1f224000cd68cc99388a6e9704cb00d216a28090c6a24658bbb853",
+    "exports/PARALLAX_Subtitles.srt": "26b5832cb2bbb2b07d6484e9ebb748e78fcac348d7fb2996cf9fab4d79d23804",
+    "narration/pickups/voice.wav": "eba89859f54acb2f552e549a54ae6c4f85359e01199318298fe1f2d79245f64c",
+    "narration/take/voice.wav": "67e8d5f387f5a11b5e22ad7269b98ba92c850c2a92255bc8da071c984e34a328",
+    "audio/bed.wav": "63d121dd5d9faa19c52f4d670c90556e9133c6876bbe7539bb0e0c7558802dd4",
+    "audio/effects.wav": "8091bd9f41bc1c28c750d9094b6e07f58eb39a6ba992fc6a48c7b5150b8034e9",
+    "audio/instrumental.wav": "a961e2c70bacfb3b2513778bcbf15fb297b4fcd7d73e758521264581942105e3",
+    "audio/narration.wav": "06405491d7a621efe6864dafbd4a3d12e2ea7d72a369a3832d1a7db423faa1ad",
+    "audio/premix.wav": "d9df84a1ec161b25dedaadd55573ea04f1cddef5013296d25e9bcfd052852479",
+    "audio/score.wav": "56905401d097014e9c41b9d19e8ff3d48a986caf931fe7c8e8b4fd3b791f69c5",
+    "public/mix.wav": "8654576c279a94d134a2a286e8f5af8a6e08104e19fd3dd5dfa932f98e5ba2df",
+    "src/Film.tsx": "f288fc1e53146d56c2ddff5bc4cb39b43a473cb57a9b3f8332a332cdde128912",
+    "src/index.tsx": "5a9dcea450b2134535d90c011cff0f87cada54fbf91650dc8f5fb818397c2323",
+    "src/player.tsx": "7ac26a6f0d6805d0eeab555354c7da59fc5fc6c39a2fe50d7ae38150c5945466",
+    "src/time.json": "0fcb4ecf804472c066176ffa5986f2d337644cf92036f4eba52f3970d2854a18",
+    "assets/Inter-LICENSE.txt": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+    "assets/inter.woff2": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90",
+    "assets/mark.svg": "d053e205748ddb94909b4dc3c5e5c2883dec6c1cb574a884a5fec0df285e09f6",
+    "assets/plan.svg": "672935cff3d2c7c9f73926c298f165361fd7b354ccf60326a6d273a046d48f67",
+    "assets/site.json": "93e66b4e6059d3f82cbe5c27766c5f62beb9fe2b0200c258839fa86e74b43154",
+    "assets/terrain.png": "02b34f3fc9bada612516bcbcaadccf7b855ed84f34850c94aed897cf80baceb7",
+    "assets/Unbounded-LICENSE.txt": "48a780bc857729859e54d1e691b05792894a26634edc1c4b5dbeabffe6941758",
+    "assets/unbounded.woff2": "22f9b928aa3928a896340422b54d690fbb5875c30eae4c106f029c61f2289fd6",
+    "audio.py": "186f7ec094249707e998ed051b6fc051263cf2040521d960278eb27ed7bc42f4",
+    "finish.py": "c700ed4e294df692d0ffd497d00cde7140f0f05f44c2cb99b6ca7d5feb615011",
+    "prepare.py": "a3dfe33ff874c5b7c065a02a3eda068d547372c6030f2ab98f5e609cd7282359",
+    "render.py": "d0741ca747a73f1fc5e7d9147be7f41717f76067a2bff3b274ba314a69ab1adc",
+    "sheets.py": "5ba518d4121f85df9d664c648facdea1ed85ac214ab1c109dc68ff1c35bb4d8d",
+    "transcribe.py": "3f3a50226df24bb9378a4ac26d7bd2dc71c11feea89c839a2176f920c37cb035",
+    "verify.py": "af8fb6d7a3098973fc97944284ff6174d9090a3309d5b13b5ff46c43307f5b87",
+    "build.cjs": "1ee125a0f6af97e0ee9119903dd2b2ed1a3ffa0d1d906eb5c04b6609eeef5dae",
+    "package-lock.json": "e6dc1d2a839374cfa9bbf71eed8fcc2d583ed2bb03fc2d87766672eb989ab46a",
+    "../proposal/site/experience.js": "46cfa15c959133bb6cfdf9f16a75e04eb8fe9456e6945bb989ff89806e39eb1d",
+    "../proposal/site/device.css": "f23efae19e01fff2fab17f64ab0cf4b7007028c165f72f2533e497707d9a90fa",
+    "../proposal/site/style.css": "7ef20bb636b8da9d3ace1795bb7207f7560da0779cb7bd7ed1de3e2cd548e5c9",
+    "../proposal/site/index.html": "2c5967be8c877295237e93930827a0880213c1f34282e5e19bbc816e36f99068",
+    "../PARALLAX_Deep_Technology_Research_Report.pdf": "bf3dc4be534b322ecfa6728ba4c4f3732d35ceeb193be436adeb246d3f3b7fe4"
+  }
+}

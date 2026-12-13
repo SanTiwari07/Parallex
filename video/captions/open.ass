@@ -1,0 +1,53 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Open,Inter,54,&H00F6F9FA,&H0028C3FF,&HBD090909,&H70090909,0,0,0,0,100,100,0,0,1,1,2,2,110,110,94,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.42,0:00:03.34,Open,,0,0,0,,One floor underground, the internet drops out.
+Dialogue: 0,0:00:03.64,0:00:05.81,Open,,0,0,0,,Can everyone still see what's happening?
+Dialogue: 0,0:00:08.56,0:00:09.82,Open,,0,0,0,,This is PARALLAX.
+Dialogue: 0,0:00:10.38,0:00:11.63,Open,,0,0,0,,An Android concept
+Dialogue: 0,0:00:11.66,0:00:13.74,Open,,0,0,0,,designed around the iQOO 16.
+Dialogue: 0,0:00:15.10,0:00:16.62,Open,,0,0,0,,During a campus drill,
+Dialogue: 0,0:00:16.66,0:00:19.63,Open,,0,0,0,,a marshal spots a missing sign in Bay 2.
+Dialogue: 0,0:00:20.10,0:00:22.04,Open,,0,0,0,,The coordinator is out of range.
+Dialogue: 0,0:00:22.76,0:00:24.67,Open,,0,0,0,,How do you know the report got through?
+Dialogue: 0,0:00:25.86,0:00:28.96,Open,,0,0,0,,The marshal's phone signs and saves the report.
+Dialogue: 0,0:00:29.38,0:00:31.35,Open,,0,0,0,,A nearby phone takes a copy,
+Dialogue: 0,0:00:31.48,0:00:33.25,Open,,0,0,0,,then carries it across the building.
+Dialogue: 0,0:00:34.21,0:00:36.20,Open,,0,0,0,,When it meets the coordinator's phone,
+Dialogue: 0,0:00:36.24,0:00:37.95,Open,,0,0,0,,it passes the report along.
+Dialogue: 0,0:00:38.70,0:00:39.87,Open,,0,0,0,,Delivery stays pending
+Dialogue: 0,0:00:39.90,0:00:42.96,Open,,0,0,0,,until a signed receipt makes the return trip.
+Dialogue: 0,0:00:44.36,0:00:45.87,Open,,0,0,0,,But where is Bay 2?
+Dialogue: 0,0:00:46.34,0:00:48.66,Open,,0,0,0,,Each camera scans the same printed marker
+Dialogue: 0,0:00:48.70,0:00:50.59,Open,,0,0,0,,to align the floor plan.
+Dialogue: 0,0:00:51.24,0:00:53.40,Open,,0,0,0,,Steps and turns give a rough position.
+Dialogue: 0,0:00:54.08,0:00:55.64,Open,,0,0,0,,As uncertainty grows,
+Dialogue: 0,0:00:55.86,0:00:58.66,Open,,0,0,0,,scan again, or choose the zone by hand.
+Dialogue: 0,0:00:59.48,0:01:01.01,Open,,0,0,0,,Here's why the phone matters.
+Dialogue: 0,0:01:01.64,0:01:03.41,Open,,0,0,0,,The Snapdragon processor handles
+Dialogue: 0,0:01:03.44,0:01:05.86,Open,,0,0,0,,sensor data and checks signatures,
+Dialogue: 0,0:01:06.10,0:01:08.54,Open,,0,0,0,,while the graphics processor draws the map.
+Dialogue: 0,0:01:08.97,0:01:11.31,Open,,0,0,0,,Turn the phone without taking a step.
+Dialogue: 0,0:01:11.69,0:01:14.63,Open,,0,0,0,,Can on-device AI tell the difference?
+Dialogue: 0,0:01:14.94,0:01:16.97,Open,,0,0,0,,We'll compare it with simple rules.
+Dialogue: 0,0:01:17.90,0:01:19.16,Open,,0,0,0,,Join the drill.
+Dialogue: 0,0:01:19.36,0:01:21.84,Open,,0,0,0,,Scan the marker and check who's nearby.
+Dialogue: 0,0:01:22.72,0:01:25.85,Open,,0,0,0,,Select Bay 2 and save the missing sign.
+Dialogue: 0,0:01:26.42,0:01:28.93,Open,,0,0,0,,Watch what changes when the relay returns.
+Dialogue: 0,0:01:29.62,0:01:31.34,Open,,0,0,0,,The receipt confirms storage.
+Dialogue: 0,0:01:31.76,0:01:33.60,Open,,0,0,0,,Human review is separate.
+Dialogue: 0,0:01:34.54,0:01:37.27,Open,,0,0,0,,From campus drills to factory inspections,
+Dialogue: 0,0:01:37.35,0:01:40.05,Open,,0,0,0,,teams could compare records after a shift.
+Dialogue: 0,0:01:40.32,0:01:42.89,Open,,0,0,0,,We plan to test the relay on three phones,
+Dialogue: 0,0:01:42.99,0:01:44.58,Open,,0,0,0,,measure position error, and
+Dialogue: 0,0:01:44.62,0:01:46.45,Open,,0,0,0,,benchmark the model on the device.
+Dialogue: 0,0:01:48.32,0:01:49.58,Open,,0,0,0,,PARALLAX.
+Dialogue: 0,0:01:49.72,0:01:51.48,Open,,0,0,0,,Beyond the Reach of Networks.

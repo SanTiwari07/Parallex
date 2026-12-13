@@ -1,0 +1,16 @@
+1
+00:00:00,250 --> 00:00:02,980
+Can on device A I tell the difference?
+
+2
+00:00:03,440 --> 00:00:05,270
+We'll compare it with simple rules.
+
+3
+00:00:05,730 --> 00:00:10,710
+We plan to test the relay on three phones,
+measure position error, and benchmark the
+
+4
+00:00:10,710 --> 00:00:11,660
+model on the device.

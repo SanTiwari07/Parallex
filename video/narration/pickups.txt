@@ -1,0 +1,1 @@
+Can on device A I tell the difference? We'll compare it with simple rules. We plan to test the relay on three phones, measure position error, and benchmark the model on the device.

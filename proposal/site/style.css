@@ -246,11 +246,11 @@ nav a[aria-current]:after {
     #beaa9217 32%,
     transparent 66%
   );
-  mix-blend-mode: screen;
+  will-change: transform;
 }
 section {
   position: relative;
-  height: 119svh;
+  height: 108svh;
 }
 section:last-child {
   height: 100svh;
@@ -369,9 +369,6 @@ footer .plain {
   font: 13px var(--mono);
   gap: 15px;
   letter-spacing: 0.08em;
-}
-.index b {
-  color: var(--sun);
 }
 .index div {
   gap: 4px;

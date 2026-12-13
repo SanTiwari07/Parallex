@@ -185,17 +185,42 @@ const story = [
   ],
 ];
 
-function slices(node, count, start, delta, tag) {
-  const fragment = document.createDocumentFragment();
-  for (let i = 0; i < count; i++) {
-    const layer = document.createElement(tag);
-    layer.style.transform = "translateZ(" + (start + i * delta) + "px)";
-    fragment.append(layer);
+// Extrude only the perimeter. A stack of solid plates overdraws the whole
+// display for every millimetre of thickness, even when viewed head-on.
+function rim(node, w, h, radius, depth, z) {
+  const points = [];
+  const steps = 5;
+  for (let corner = 0; corner < 4; corner++) {
+    const x = corner === 0 || corner === 3 ? w - radius : radius;
+    const y = corner < 2 ? h - radius : radius;
+    for (let j = 0; j <= steps; j++) {
+      const a = ((corner + j / steps) * Math.PI) / 2;
+      points.push([x + radius * Math.cos(a), y + radius * Math.sin(a)]);
+    }
   }
-  node.prepend(fragment);
+  points.forEach(([x, y], i) => {
+    const [u, v] = points[(i + 1) % points.length];
+    const angle = Math.atan2(v - y, u - x);
+    const edge = document.createElement("i");
+    edge.className = "rim-edge";
+    const length = Math.hypot(u - x, v - y) + 0.8;
+    edge.style.width = length + "px";
+    edge.style.height = depth + "px";
+    edge.style.transform =
+      "translate3d(" +
+      (x + u - length) / 2 +
+      "px," +
+      (y + v - depth) / 2 +
+      "px," +
+      z +
+      "px) rotateZ(" +
+      angle +
+      "rad) rotateX(90deg)";
+    node.append(edge);
+  });
 }
-slices($(".frame"), 34, -16.5, 1, "i");
-slices($(".camera"), 12, 0, 1, "u");
+rim($(".frame"), 300, 639, 43, 33.4, 0);
+rim($(".camera"), 180, 180, 47, 12, 6);
 
 function linkMenu(open) {
   $("#nav").classList.toggle("show", open);
@@ -566,13 +591,13 @@ function render() {
 // A static sampled height field. Only its compositor offset changes during scroll.
 const canvas = $("#land");
 function landscape() {
-  const w = innerWidth,
-    h = innerHeight,
-    d = Math.min(2, devicePixelRatio);
-  canvas.width = w * d;
-  canvas.height = h * d;
+  // The drawing has fixed design coordinates. Reuse its bitmap as the
+  // viewport changes (including mobile address bar expansion on scroll).
+  const scale = Math.min(2, Math.max(1, screen.width * devicePixelRatio / 1440));
+  canvas.width = Math.round(1440 * scale);
+  canvas.height = Math.round(900 * scale);
   const ctx = canvas.getContext("2d");
-  ctx.scale((w * d) / 1440, (h * d) / 900);
+  ctx.scale(canvas.width / 1440, canvas.height / 900);
   let seed = 777;
   function random() {
     seed = (seed * 16807) % 2147483647;
@@ -624,11 +649,12 @@ const nav = all("nav a"),
 rail.forEach((link, i) => link.setAttribute("aria-label", labels[i]));
 function select(index) {
   rotor.style.transition = "";
-  rotor.getAnimations().forEach((a) => a.cancel());
+  sections.forEach((section, i) => {
+    section.inert = i !== index;
+  });
   active = index;
   spin = 0;
   drag = null;
-  $(".index b").textContent = "0" + (index + 1);
   [nav, rail].forEach((group) =>
     group.forEach((link, i) => {
       if (i === index) link.setAttribute("aria-current", "location");
@@ -649,19 +675,22 @@ function updateStage() {
     w = innerWidth,
     narrow = mobile.matches;
   const bounds = sections.map((el) => el.getBoundingClientRect());
-  const boxes = slots.map((el) => el.getBoundingClientRect());
-  const shifts = all(".scene").map((scene) => {
-    const r = scene.getBoundingClientRect();
-    return clamp(r.top, h - r.height, 0) - r.top;
-  });
   let a = 0;
   while (a < 7 && bounds[a + 1].top <= 1) a++;
   const b = Math.min(7, a + 1);
   const t =
     a === b ? 0 : clamp(1 - bounds[b].top / Math.min(h, bounds[a].height));
-  let f = smooth(clamp((t - 0.08) / 0.84));
+  let f = smooth(t);
   if (reduced.matches) f = +(t > 0.5);
   const index = f >= 0.5 ? b : a;
+  // Read geometry only for the two chapters that can contribute to this frame.
+  const boxes = [],
+    shifts = [];
+  for (let i = a; i <= b; i++) {
+    const scene = slots[i].parentElement.getBoundingClientRect();
+    boxes[i] = slots[i].getBoundingClientRect();
+    shifts[i] = clamp(scene.top, h - scene.height, 0) - scene.top;
+  }
   if (index !== active) select(index);
   const pose = (i) => {
     const box = boxes[i];
@@ -715,43 +744,51 @@ function updateStage() {
     "deg) rotateY(" +
     turn +
     "deg)";
-  rotor.style.setProperty(
-    "--light",
-    50 + 48 * Math.cos((turn * Math.PI) / 180) + "%",
-  );
   const weight = (i) =>
     a === b ? +(i === a) : i === a ? 1 - f : i === b ? f : 0;
-  const spread = Math.min(boxes[2].width * 0.365, boxes[2].height * 0.95);
   const relayWeight = weight(2);
-  for (const [id, side] of [
-    ["#otherA", -1],
-    ["#otherC", 1],
-  ]) {
-    const el = $(id);
-    el.style.transform = transform(
-      x + side * spread * relayWeight,
-      y,
-      W * 0.975,
-    );
-    el.style.opacity = clamp((relayWeight - 0.55) / 0.45);
+  if (relayWeight > 0.55) {
+    const spread = Math.min(boxes[2].width * 0.365, boxes[2].height * 0.95);
+    for (const [id, side] of [
+      ["#otherA", -1],
+      ["#otherC", 1],
+    ]) {
+      const el = $(id);
+      el.style.transform = transform(
+        x + side * spread * relayWeight,
+        y,
+        W * 0.975,
+      );
+      el.style.opacity = clamp((relayWeight - 0.55) / 0.45);
+    }
+    const line = $("#lines");
+    line.style.cssText =
+      "width:" +
+      (spread * 2 - W) +
+      "px;left:" +
+      (x - spread + W / 2) +
+      "px;top:" +
+      y +
+      "px;opacity:" +
+      clamp((relayWeight - 0.85) / 0.15);
+    for (const segment of line.children)
+      segment.style.width = spread - W + "px";
+  } else if (
+    $("#lines").style.opacity !== "0" ||
+    $("#otherA").style.opacity !== "0"
+  ) {
+    $("#lines").style.opacity =
+      $("#otherA").style.opacity =
+      $("#otherC").style.opacity =
+        "0";
   }
-  const line = $("#lines");
-  line.style.cssText =
-    "width:" +
-    (spread * 2 - W) +
-    "px;left:" +
-    (x - spread + W / 2) +
-    "px;top:" +
-    y +
-    "px;opacity:" +
-    clamp((relayWeight - 0.85) / 0.15);
-  for (const segment of line.children) segment.style.width = spread - W + "px";
   const tag = $("#tag");
   const showTag =
     ((active === 5 && part === 0) || (active === 3 && place === 0)) && !spin;
   tag.style.display = showTag ? "flex" : "none";
   if (showTag) {
-    tag.textContent = active === 5 ? parts[part][3] : "Landmark fix";
+    const label = active === 5 ? parts[part][3] : "Landmark fix";
+    if (tag.textContent !== label) tag.textContent = label;
     const tx = x - W * (active === 3 ? 0.21 : 0.18);
     tag.style.transform = "translate(" + tx + "px," + (y - W * 0.69) + "px)";
     tag.style.opacity = smooth(clamp((weight(index) - 0.92) / 0.08));
@@ -761,26 +798,36 @@ function updateStage() {
   canvas.style.transform = "translateY(" + -65 * weight(1) + "px)";
   $(".grid").style.opacity = weight(3) + weight(4) * 0.45 + weight(5) * 0.55;
   $("#halo").style.transform = "translate(" + x + "px," + y + "px)";
-  const span = narrow ? W * 1.4 : Math.min(W * 1.4, w * 0.33);
-  const rayX = 0.5 * span + 0.21 * W,
-    rayY = 0.69 * W - 0.17 * span;
-  $("#station").style.cssText =
-    "--angle:" +
-    Math.atan2(rayY, rayX) +
-    "rad;--length:" +
-    Math.hypot(rayX, rayY) +
-    "px;left:" +
-    x +
-    "px;top:" +
-    y +
-    "px;opacity:" +
-    (spin ? 0 : smooth(clamp((weight(3) + weight(5) - 0.86) / 0.14))) +
-    ";width:" +
-    span +
-    "px;height:" +
-    span +
-    "px";
+  if (!spin && weight(3) + weight(5) > 0.86) {
+    const span = narrow ? W * 1.4 : Math.min(W * 1.4, w * 0.33);
+    const rayX = 0.5 * span + 0.21 * W,
+      rayY = 0.69 * W - 0.17 * span;
+    $("#station").style.cssText =
+      "--angle:" +
+      Math.atan2(rayY, rayX) +
+      "rad;--length:" +
+      Math.hypot(rayX, rayY) +
+      "px;left:" +
+      x +
+      "px;top:" +
+      y +
+      "px;opacity:" +
+      (spin ? 0 : smooth(clamp((weight(3) + weight(5) - 0.86) / 0.14))) +
+      ";width:" +
+      span +
+      "px;height:" +
+      span +
+      "px";
+  } else $("#station").style.opacity = "0";
   copies.forEach((el, i) => {
+    if (i !== a && i !== b) {
+      if (el.style.opacity !== "0") {
+        el.style.opacity = "0";
+        el.style.transform = "";
+        if (i === 2) $("#relayDesk").style.opacity = "0";
+      }
+      return;
+    }
     const weightHere = weight(i);
     const opacity = clamp(
       (weightHere - (i === 2 ? 0.77 : 0.57)) * (i === 2 ? 6 : 3),
@@ -792,7 +839,7 @@ function updateStage() {
         : (i === a ? -1 : 1) * (1 - weightHere) * 52);
     el.style.opacity = opacity;
     el.style.transform = "translateY(" + shift + "px)";
-    sections[i].inert = i !== index;
+
     if (i === 2) {
       $("#relayDesk").style.transform = el.style.transform;
       $("#relayDesk").style.opacity = opacity;
@@ -856,7 +903,7 @@ document.addEventListener("click", (event) => {
   jump = requestAnimationFrame(seek);
 });
 function rotateBy(amount) {
-  if (!reduced.matches)
+  if (amount && !reduced.matches)
     rotor.style.transition = "transform .65s cubic-bezier(.22,.65,.3,1)";
   spin += amount;
   schedule();
@@ -875,9 +922,21 @@ rig.onpointermove = (e) => {
     schedule();
   }
 };
+// Vertical touch scrolling cancels pointer capture. Never start a snap
+// transition on cancellation, or each scroll frame will retarget it.
+rig.onpointercancel = () => {
+  if (!drag) return;
+  spin = drag.start;
+  drag = null;
+  schedule();
+};
 rig.onlostpointercapture = () => {
   if (!drag) return;
   const change = spin - drag.start;
+  if (change === 0) {
+    drag = null;
+    return;
+  }
   const turn =
     Math.abs(change) < 12
       ? 0
@@ -885,7 +944,14 @@ rig.onlostpointercapture = () => {
   rotateBy(drag.start + turn * 180 - spin);
   drag = null;
 };
-addEventListener("scroll", schedule, { passive: true });
+addEventListener(
+  "scroll",
+  () => {
+    if (rotor.style.transition) rotor.style.transition = "";
+    schedule();
+  },
+  { passive: true },
+);
 let layoutWidth = innerWidth;
 addEventListener("resize", () => {
   // Keep the current chapter when rotation changes the stacked layout.
@@ -893,7 +959,6 @@ addEventListener("resize", () => {
     sections[active].scrollIntoView({ behavior: "instant", block: "start" });
     layoutWidth = innerWidth;
   }
-  landscape();
   schedule();
 });
 reduced.addEventListener("change", schedule);

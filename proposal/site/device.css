@@ -22,13 +22,16 @@
 }
 #rotor,
 .frame,
-.frame i,
 .front,
 .rear,
 .finish {
   position: absolute;
   inset: 0;
   border-radius: 43px;
+}
+#rig,
+#rotor {
+  will-change: transform;
 }
 #rotor {
   --steel: linear-gradient(
@@ -55,18 +58,29 @@
     #8e8983
   );
 }
-.frame i {
+.rim-edge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  backface-visibility: hidden;
   background: linear-gradient(
-    175deg,
-    #393838,
-    #eeeae5 3%,
-    #9d978e 7%,
-    #ddd4c7 18%,
-    #b9b6b0 38%,
-    #726f6c 78%,
-    #dcd4c9 95%,
-    #58524e 99%,
-    #f5ede5
+    #655f57,
+    #f6f3ed 7%,
+    #aaa59f 18%,
+    #dcd7d1 65%,
+    #9b968e 90%,
+    #fdfbf4
+  );
+}
+.frame .rim-edge:nth-child(24) {
+  background: linear-gradient(
+    4deg,
+    #413c36,
+    #ece7df 7%,
+    #736d67 33%,
+    #eae4db 82%,
+    #87827c 96%,
+    #fffcf6
   );
 }
 .buttons,
@@ -210,7 +224,7 @@
     100% 100%,
     auto;
   background-position:
-    var(--light, 40%) center,
+    28% center,
     0 0,
     0 0;
 }
@@ -238,7 +252,6 @@
     2px 7px 11px #31282077,
     0 1px 2px #403522;
 }
-.camera > u,
 .plate {
   position: absolute;
   inset: 0;

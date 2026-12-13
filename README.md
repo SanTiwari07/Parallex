@@ -15,9 +15,12 @@
 ![Status](https://img.shields.io/badge/status-Round%201%20concept%20%2B%20interactive%20walkthrough-EEEEEE?style=for-the-badge&labelColor=111111)
 ![Stack](https://img.shields.io/badge/stack-static%20HTML%20%C2%B7%20CSS%203D%20%C2%B7%20vanilla%20JS-EEEEEE?style=for-the-badge&labelColor=111111)
 
+<a href="https://parallex-iqoo.vercel.app/"><img src="https://img.shields.io/badge/live%20site-parallex--iqoo.vercel.app-FFC328?style=for-the-badge&labelColor=111111" alt="Live site" height="40" /></a>
+<a href="https://youtu.be/1gXZFdbBEXQ"><img src="https://img.shields.io/badge/concept%20film-youtu.be%2F1gXZFdbBEXQ-FFC328?style=for-the-badge&labelColor=111111" alt="Concept film" height="40" /></a>
+
 **iQOO Builders Cup 2026** · Round 1 Concept · Built by **Shambhavi Patil** & **Sanskar Tiwari**
 
-[Live preview](https://parallex-iqoo.vercel.app/) · [Walkthrough](#a-drill-without-signal) · [Hardware roles](#inside-the-iqoo-16) · [Target architecture](#target-architecture) · [Sources](#sources--references)
+[Live site](https://parallex-iqoo.vercel.app/) · [Concept film](https://youtu.be/1gXZFdbBEXQ) · [Walkthrough](#a-drill-without-signal) · [Hardware roles](#inside-the-iqoo-16) · [Target architecture](#target-architecture) · [Sources](#sources--references)
 
 <br/>
 
@@ -30,6 +33,7 @@
 ## Contents
 
 - [Project status](#project-status-read-this-first)
+- [Concept film](#concept-film)
 - [The scenario](#the-scenario)
 - [The solution](#the-solution)
 - [A drill without signal](#a-drill-without-signal)
@@ -51,6 +55,14 @@ This repository is an **independent Round 1 concept proposal and interactive web
 | Native Android app: Nearby Connections peer relay, ARCore landmark alignment, LiteRT motion model, Room queue, signature verification | **Planned**: proposed, not yet built | [Concept & sources modal](proposal/site/index.html#L398-L483) |
 
 Every interactive state in [`proposal/site/experience.js`](proposal/site/experience.js) is **simulated in vanilla JavaScript** (`story` 6-step relay, synthetic IMU waveforms in `chip()`, hardware schematics in `hardwareView()`, and in-memory state `saved`, `linked`, `received`, `tracking`). No real device links, sensor streams, accounts, or persistent storage are used, and the handset exterior is an original CSS 3D approximation (no manufacturer photos are bundled).
+
+---
+
+## Concept film
+
+The Round 1 film is **[youtu.be/1gXZFdbBEXQ](https://youtu.be/1gXZFdbBEXQ)** (1 min 54 s). It follows the same Bay 2 incident through the relay, the return receipt, landmark alignment with honest uncertainty, the hardware roles and the planned validation. Narration is synthetic, the score is original, and every app screen is labelled as a concept illustration.
+
+The live walkthrough it points to is **[parallex-iqoo.vercel.app](https://parallex-iqoo.vercel.app/)**. The build, rights register and rebuild commands live in [`video/`](video/).
 
 ---
 

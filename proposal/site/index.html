@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#090909" />
-    <title>PARALLAX — Beyond the Reach of Networks</title>
+    <title>PARALLAX | Beyond the Reach of Networks</title>
     <meta
       name="description"
-      content="An iQOO 16 concept for offline incident coordination in controlled drills. Follow a signed spatial report and its returning receipt."
+      content="See how three phones could share a drill report and return a signed receipt without internet access."
     />
     <link rel="icon" href="assets/mark.svg" />
     <link
@@ -17,9 +17,9 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=3" />
-    <link rel="stylesheet" href="device.css?v=3" />
-    <script src="experience.js?v=3" defer></script>
+    <link rel="stylesheet" href="style.css?v=6" />
+    <link rel="stylesheet" href="device.css?v=6" />
+    <script src="experience.js?v=6" defer></script>
   </head>
   <body>
     <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -165,19 +165,19 @@
             <h1>PARALLAX</h1>
             <h2>Beyond the Reach <br />of Networks<span>.</span></h2>
             <p>
-              An iQOO 16 concept for safety drills. Relay reports offline, map
-              indoor locations and assess motion with on-device AI.
+              See how three iQOO 16 phones could pass a safety drill report
+              across a building and confirm delivery without internet access.
             </p>
             <div class="row">
               <a class="cta" href="#blackout"
-                >Explore the story
+                >Start the drill
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                   <use href="#i-down" /></svg></a
               ><a class="plain" href="#relay"
                 ><i
                   ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <use href="#i-play" /></svg></i
-                >See the relay</a
+                >Try the relay</a
               >
             </div>
           </div>
@@ -187,10 +187,10 @@
       <section id="blackout" class="right">
         <div class="scene">
           <div class="copy">
-            <h2>The signal <br />drops<span>.</span></h2>
+            <h2>No signal <br />in Bay 2</h2>
             <p>
-              A marshal finds a missing drill placard in Bay 2. The
-              coordinator’s log is blank. Has the observation reached anyone?
+              A marshal spots a missing drill sign. The coordinator is out of
+              range, but another participant is walking their way.
             </p>
             <div class="status">
               <b>A</b><span></span
@@ -201,7 +201,7 @@
             <small>Field marshal &nbsp; / &nbsp; No direct contact</small>
             <div class="row">
               <a class="plain" href="#relay"
-                >Find a path
+                >Send the report
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                   <use href="#i-arrow" /></svg
               ></a>
@@ -214,7 +214,7 @@
         <div class="scene">
           <div class="copy">
             <div class="kicker">Relay simulation</div>
-            <h2>One report. Two journeys<span>.</span></h2>
+            <h2>How the report reaches the coordinator</h2>
           </div>
           <div class="slot"></div>
           <div id="relayDesk">
@@ -245,14 +245,15 @@
       <section id="spatial" class="right">
         <div class="scene">
           <div class="copy">
-            <h2>One floor. <br />One shared map<span>.</span></h2>
+            <h2>Finding Bay 2 <br />without GPS</h2>
             <div class="tabs" id="position">
               <button>Landmark</button><button>Motion</button
               ><button>Zone</button>
             </div>
             <p id="placeText" aria-live="polite">
-              A printed landmark gives each phone a shared reference. ARCore
-              would align camera motion with the drill plan, without GPS.
+              Each participant scans the same printed marker. ARCore would use
+              its size and position to line up the camera view with the floor
+              plan.
             </p>
             <small id="placeNote">Camera + visual-inertial tracking</small>
           </div>
@@ -262,11 +263,11 @@
       <section id="compute" class="">
         <div class="scene">
           <div class="copy">
-            <h2>Did you move<span>?</span> <br />Or did your phone?</h2>
+            <h2>Was that <br />a step?</h2>
             <p>
-              On Snapdragon 8 Elite Extreme Gen 6, we’ll test a small motion
-              model against a step counter. The goal is fewer false steps
-              without missing real ones.
+              Turning a phone can look like walking. We’ll test whether an
+              on-device motion model can tell the difference on Snapdragon 8
+              Elite Extreme Gen 6.
             </p>
             <div class="tabs" id="modes">
               <button>Still</button><button>Walk</button
@@ -281,7 +282,7 @@
       <section id="hardware" class="right">
         <div class="scene">
           <div class="copy">
-            <h2>Engineered around <br />iQOO 16<span>.</span></h2>
+            <h2>Inside the <br />iQOO 16</h2>
             <div id="parts"></div>
             <div class="spec" aria-live="polite">
               <b></b>
@@ -296,29 +297,29 @@
         <div class="scene">
           <div class="copy">
             <div class="kicker">Interactive concept</div>
-            <h2>Take the <br />field role<span>.</span></h2>
+            <h2>Try it as <br />the marshal</h2>
             <p>
-              Record the missing placard, reconnect the relay and check what the
-              coordinator’s phone actually saved.
+              Report the missing sign. When the relay reconnects, check whether
+              the coordinator’s phone saved your report.
             </p>
             <div id="tasks">
               <button data-panel="map">
-                01 &nbsp; Mission map
+                Mission map
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                   <use href="#i-arrow" />
                 </svg></button
               ><button data-panel="report">
-                02 &nbsp; Report an observation
+                Report an observation
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                   <use href="#i-arrow" />
                 </svg></button
               ><button data-panel="network">
-                03 &nbsp; Restore contact
+                Restore contact
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                   <use href="#i-arrow" />
                 </svg></button
               ><button data-panel="log">
-                04 &nbsp; Check the receipt
+                Check the receipt
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                   <use href="#i-arrow" />
                 </svg>
@@ -337,24 +338,25 @@
       <section id="impact" class="right">
         <div class="scene">
           <div class="copy">
-            <h2>Every report <br />accounted for<span>?</span></h2>
+            <h2>After the drill</h2>
             <p>
-              Start in a campus or industrial training room. Compare unresolved
-              reports, wrong zones and debrief time against the regular radio
-              log and paper plan.
+              The coordinator could open the floor plan and see which reports
+              arrived, which still need a receipt and which locations need
+              checking.
             </p>
             <p>
-              Would facilities teams pay for managed drill packs, training and
-              reviews? A repeat pilot is the first test.
+              In a campus pilot, we’ll compare missed reports and review time
+              against the usual radio log. If teams want to run a second drill,
+              we’ll offer site setup and training.
             </p>
             <div class="row">
               <button class="cta" data-read>
-                Proof plan
+                How we’ll test it
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                   <use href="#i-up" />
                 </svg></button
               ><a class="plain" href="#reveal"
-                >Replay
+                >Back to top
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                   <use href="#i-rotate" /></svg
               ></a>
@@ -400,18 +402,18 @@
         </svg>
       </button>
       <div class="kicker">Research notes</div>
-      <h2>What needs proof<span>.</span></h2>
+      <h2>How we’ll test PARALLAX</h2>
       <p>
         Independent Round 1 idea for the iQOO Builders Cup 2026, sponsored by
-        iQOO. No endorsement. The handset is an original approximate
-        illustration. Every interaction is simulated. No Android prototype or
-        field results exist yet.
+        iQOO. The sponsor has not endorsed this proposal. The handset is an
+        original approximate illustration. Every interaction is simulated. No
+        Android prototype or field results exist yet.
       </p>
       <h3>Break the direct link</h3>
       <p>
-        Give A a new report with the A–C app connection blocked. With B absent,
-        C should receive nothing. Restore B and verify the same signed report at
-        C and a signed storage receipt at A. Test overlapping contacts
+        Give A a new report with direct contact between A and C blocked. With B
+        absent, C should receive nothing. Restore B and verify the same signed
+        report at C and a signed storage receipt at A. Test overlapping contacts
         separately from sequential store-and-forward.
       </p>
       <h3>Preserve the evidence</h3>

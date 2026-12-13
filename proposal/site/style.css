@@ -650,7 +650,7 @@ dialog a {
     gap: 9px;
   }
 }
-@media (max-width: 840px) {
+@media (max-width: 840px), (max-height: 500px) {
   nav {
     display: none;
   }
@@ -1060,5 +1060,330 @@ section[inert] #relayDesk {
   }
   .brand img {
     width: 27px;
+  }
+}
+
+/* Keep copy and handset in the same viewport coordinate system. */
+@media (min-width: 761px) and (min-height: 661px) and (aspect-ratio > 4/5) {
+  .scene {
+    position: fixed;
+    left: 0;
+    top: 0;
+  }
+}
+.trio h2 {
+  font-size: min(3.55vw, 5.6vh);
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .trio h2 {
+    font-size: clamp(26px, 7vw, 44px);
+  }
+}
+
+/* Keep the primary controls clear of phone browser chrome. */
+@media (max-width: 760px), (max-aspect-ratio: 4/5), (max-height: 500px) {
+  .outline,
+  #resetApp,
+  #relayDesk .round,
+  .tabs button,
+  #parts button {
+    min-height: 44px;
+  }
+  #flip {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .row {
+    gap: clamp(10px, 4vw, 20px);
+  }
+  .row .cta {
+    padding: 0 16px;
+    gap: 10px;
+  }
+  .row .plain {
+    gap: 7px;
+  }
+  .row .plain i {
+    width: 30px;
+    height: 30px;
+  }
+  .tabs button,
+  #parts button {
+    min-width: 38px;
+  }
+  .tabs,
+  #parts {
+    column-gap: clamp(9px, 3vw, 16px);
+  }
+  .tabs {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  #app .slot {
+    min-height: min(485px, max(410px, 60svh));
+  }
+  #app .copy p {
+    margin-top: 8px;
+  }
+  #app .kicker {
+    margin-bottom: 6px;
+  }
+  #app .scene {
+    padding-block: 68px 56px;
+  }
+  #app .copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  #app .copy #resetApp {
+    margin: 0 auto;
+  }
+  #display .appAction,
+  #display .locator,
+  #display .appTabs button {
+    min-height: 62px;
+  }
+  #display .appTabs button {
+    font-size: 15px;
+    gap: 3px;
+    align-content: center;
+  }
+  #display .locator {
+    font-size: 16px;
+  }
+  #display .appAction {
+    font-size: 18px;
+  }
+  #display[aria-hidden="false"] .field,
+  #display[aria-hidden="false"] p {
+    font-size: 18px;
+  }
+  #display[aria-hidden="false"] small {
+    font-size: 13px;
+  }
+  #display[aria-hidden="false"] .bar small {
+    font-size: 11px;
+  }
+  #display .field {
+    padding: 12px 0;
+  }
+}
+@media (max-width: 760px) and (max-height: 790px) {
+  #app .copy p {
+    display: none;
+  }
+  #app .slot {
+    min-height: clamp(400px, 100svh - 227px, 490px);
+  }
+}
+@media (max-width: 760px) and (max-height: 640px) {
+  #app .copy {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  #app .copy h2 {
+    display: none;
+  }
+  #app .copy #resetApp {
+    margin: 0;
+  }
+  #app .kicker {
+    margin: 0;
+  }
+  #reveal .scene {
+    padding-block: 66px 54px;
+    gap: 8px;
+  }
+  #reveal .kicker {
+    margin-bottom: 8px;
+  }
+  #reveal h2 {
+    font-size: 25px;
+  }
+  #reveal p {
+    font-size: 14px;
+    margin-top: 9px;
+  }
+  #reveal .row {
+    margin-top: 10px;
+  }
+  #reveal .slot {
+    min-height: 32svh;
+  }
+}
+@media (max-width: 355px) {
+  .row .plain,
+  .row .cta {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .row .cta {
+    padding: 0 12px;
+  }
+  .outline {
+    padding: 0 9px;
+    gap: 6px;
+  }
+  .tabs button {
+    font-size: 12px;
+  }
+  .brand {
+    font-size: 11px;
+  }
+}
+/* In landscape, keep the phone next to the story and leave tall views scrollable. */
+@media (min-width: 560px) and (max-height: 500px) {
+  header {
+    height: 50px;
+    background: #090909;
+  }
+  footer {
+    height: 44px;
+    background: #090909;
+  }
+  .scene,
+  .right .scene,
+  #reveal .scene,
+  #app .scene {
+    display: grid;
+    grid-template-columns: 54% 46%;
+    min-height: 100svh;
+    height: auto;
+    padding: 58px 5vw 52px;
+    gap: 0;
+    align-items: center;
+  }
+  .right .scene {
+    grid-template-columns: 46% 54%;
+  }
+  .right .slot {
+    order: -1;
+  }
+  .slot,
+  #reveal .slot {
+    min-height: max(210px, 100svh - 110px);
+  }
+  .copy,
+  .right .copy {
+    text-align: left;
+    padding: 0;
+  }
+  .kicker,
+  .tabs,
+  .row,
+  #parts {
+    justify-content: start;
+    margin: 8px 0;
+    gap: 8px;
+  }
+  .kicker {
+    font-size: 9px;
+    margin-top: 0;
+  }
+  h1 {
+    font-size: 5.7vw;
+    margin: 0 0 6px;
+  }
+  h2,
+  #hardware h2,
+  #reveal h2 {
+    font-size: clamp(24px, 3.7vw, 32px);
+  }
+  .copy p,
+  #reveal p,
+  .relayText p {
+    font-size: 14px;
+    line-height: 1.32;
+    margin: 9px 0;
+  }
+  .copy small {
+    margin-top: 6px;
+    font-size: 10px;
+  }
+  .row .cta,
+  .row .plain {
+    font-size: 12px;
+    gap: 6px;
+    min-height: 44px;
+    height: 44px;
+  }
+  .row .cta {
+    padding: 0 12px;
+  }
+  #parts {
+    row-gap: 0;
+    margin: 6px 0;
+  }
+  #app .copy {
+    display: block;
+  }
+  #app .copy h2,
+  #app .copy p {
+    display: block;
+  }
+  #app .slot {
+    min-height: 405px;
+  }
+  #app .copy #resetApp {
+    margin: 0;
+  }
+  #app .kicker {
+    justify-content: start;
+  }
+  #tasks {
+    display: none;
+  }
+  .trio .scene {
+    display: grid;
+    grid-template-columns: 49% 49%;
+    grid-template-rows: auto auto;
+    min-height: 100svh;
+    height: auto;
+    padding: 58px 4vw 54px;
+    gap: 6px 2%;
+    align-content: center;
+  }
+  .trio .slot {
+    grid-column: 2;
+    grid-row: 1/3;
+    min-height: max(190px, 100svh - 120px);
+  }
+  .trio .copy,
+  .relayText {
+    text-align: left;
+  }
+  .trio .kicker {
+    justify-content: start;
+    margin-bottom: 5px;
+  }
+  .trio h2 {
+    font-size: clamp(19px, 3.2vw, 25px);
+  }
+  #relayDesk {
+    flex-direction: column;
+    align-items: start;
+    padding-top: 8px;
+    gap: 6px;
+  }
+  #relayDesk .row {
+    margin: 0;
+    gap: 7px;
+  }
+  #relayDesk .cta {
+    min-width: 84px;
+  }
+  #step {
+    font-size: 10px;
+  }
+  .relayText {
+    min-height: 0;
+    text-align: left;
+  }
+  .relayText b {
+    font-size: 16px;
+  }
+  .relayText p {
+    font-size: 13px;
   }
 }

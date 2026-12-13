@@ -107,7 +107,7 @@ const parts = [
 ];
 const positions = [
   [
-    "A printed landmark gives each phone a shared reference. ARCore would align camera motion with the drill plan, without GPS.",
+    "Each participant scans the same printed marker. ARCore would use its size and position to line up the camera view with the floor plan.",
     "Camera + visual-inertial tracking",
   ],
   [
@@ -115,7 +115,7 @@ const positions = [
     "Estimated position · Illustrative uncertainty",
   ],
   [
-    "No reliable fix? Choose Bay 2 on the shared floor plan. The report keeps the zone without inventing precise coordinates.",
+    "If the camera loses track, tap Bay 2 on the plan. The report records the zone and leaves the exact position open.",
     "Manual zone · No point estimate",
   ],
 ];
@@ -137,15 +137,15 @@ const predictions = [
 const story = [
   [
     "A marks Bay 2",
-    "The marshal records a missing placard. B is nearby. A and the coordinator C have no direct link.",
+    "The marshal records a missing sign. B is nearby. A and the coordinator C have no direct link.",
     "Draft",
     "Available",
     "No report",
     0,
   ],
   [
-    "A saves. B takes a copy.",
-    "A signs the observation. B verifies and stores the same record. The coordinator has yet to receive it.",
+    "B stores a copy",
+    "The marshal’s phone signs the report. B checks the signature and saves a copy for the coordinator.",
     "Pending",
     "Stored",
     "No report",
@@ -153,7 +153,7 @@ const story = [
   ],
   [
     "The link breaks",
-    "B carries the queued record between contacts. Without another meeting, delivery remains unknown.",
+    "As B walks away from Bay 2, the phones lose contact. The report stays on B’s phone.",
     "Pending",
     "Queued",
     "No report",
@@ -168,8 +168,8 @@ const story = [
     1,
   ],
   [
-    "The return journey",
-    "B takes the signed receipt back. If B never returns, A has no proof of storage.",
+    "B collects the receipt",
+    "B saves the signed receipt. Until it reaches A, the marshal still sees “Pending.”",
     "Pending",
     "Receipt",
     "Stored",
@@ -314,7 +314,7 @@ function relay() {
   $("#prev").disabled = step === 0;
   $("#next").innerHTML =
     step === 5 ? "Replay " + svg("rotate") : "Next " + svg("arrow");
-  $("#step").textContent = "0" + (step + 1) + " / 06";
+  $("#step").textContent = step + 1 + " of 6";
   all("#lines i").forEach(
     (line, i) =>
       (line.className =
@@ -348,7 +348,7 @@ function observation(offline = false) {
       ? '<div class="offline">' + svg("close") + " Internet unavailable</div>"
       : "") +
     map("") +
-    '<small>Manual zone · West wing</small><h3>Missing placard</h3><p>Bay 2 · Ground floor</p><div class="warning">' +
+    '<small>Manual zone · West wing</small><h3>Missing sign</h3><p>Bay 2 · Ground floor</p><div class="warning">' +
     svg("clock") +
     " Pending receipt</div>"
   );
@@ -378,7 +378,7 @@ function app() {
     report: saved
       ? "<h3>Report saved</h3><p>This example already has a signed observation.</p>" +
         action("log", "View details")
-      : "<small>Exercise observation</small><h3>Missing placard</h3>" +
+      : "<small>Exercise observation</small><h3>Missing sign</h3>" +
         field("Zone", "Bay 2 · Manual") +
         field("Send to", "Coordinator C") +
         "<p>Enrolled relay devices can read this report. Your location choice stays with this revision.</p>" +
@@ -407,7 +407,7 @@ function app() {
       state +
       "</h3>" +
       (saved
-        ? field("Bay 2 · Manual", "Missing placard") +
+        ? field("Bay 2 · Manual", "Missing sign") +
           field(
             "Stored on C",
             received ? "Signature verified" : "Not yet verified",
@@ -593,7 +593,10 @@ const canvas = $("#land");
 function landscape() {
   // The drawing has fixed design coordinates. Reuse its bitmap as the
   // viewport changes (including mobile address bar expansion on scroll).
-  const scale = Math.min(2, Math.max(1, screen.width * devicePixelRatio / 1440));
+  const scale = Math.min(
+    2,
+    Math.max(1, (screen.width * devicePixelRatio) / 1440),
+  );
   canvas.width = Math.round(1440 * scale);
   canvas.height = Math.round(900 * scale);
   const ctx = canvas.getContext("2d");
@@ -669,18 +672,54 @@ function select(index) {
 }
 
 // Each pose belongs to an actual layout slot. Offsets are interpolated in scroll space.
-function updateStage() {
+// Keep native scrolling. Interpolate only coarse wheel steps on the fixed
+// desktop stage. Touch, trackpads and navigation use the browser position.
+let visualY = scrollY,
+  lastFrame = 0,
+  wheelUntil = 0;
+const fixedStage = matchMedia(
+  "(min-width:761px) and (min-height:661px) and (aspect-ratio > 4/5)",
+);
+addEventListener(
+  "wheel",
+  (event) => {
+    if (event.ctrlKey || dialog.open || !event.deltaY) return;
+    wheelUntil =
+      event.deltaMode !== 0 || Math.abs(event.deltaY) >= 60
+        ? performance.now() + 170
+        : 0;
+  },
+  { passive: true },
+);
+function updateStage(now = performance.now()) {
   update = 0;
+  const target = scrollY;
+  const delta = target - visualY;
+  if (
+    !reduced.matches &&
+    fixedStage.matches &&
+    now < wheelUntil &&
+    Math.abs(delta) > 0.4 &&
+    Math.abs(delta) < innerHeight
+  ) {
+    const dt = clamp(now - lastFrame, 4, 18);
+    visualY += delta * (1 - Math.exp(-dt / 35));
+    schedule();
+  } else visualY = target;
+  lastFrame = now;
   const h = innerHeight,
     w = innerWidth,
     narrow = mobile.matches;
-  const bounds = sections.map((el) => el.getBoundingClientRect());
+  const bounds = sections.map((el) => {
+    const rect = el.getBoundingClientRect();
+    return { top: rect.top + target - visualY, height: rect.height };
+  });
   let a = 0;
   while (a < 7 && bounds[a + 1].top <= 1) a++;
   const b = Math.min(7, a + 1);
   const t =
     a === b ? 0 : clamp(1 - bounds[b].top / Math.min(h, bounds[a].height));
-  let f = smooth(t);
+  let f = smooth(clamp((t - 0.1) / 0.8));
   if (reduced.matches) f = +(t > 0.5);
   const index = f >= 0.5 ? b : a;
   // Read geometry only for the two chapters that can contribute to this frame.
@@ -829,9 +868,7 @@ function updateStage() {
       return;
     }
     const weightHere = weight(i);
-    const opacity = clamp(
-      (weightHere - (i === 2 ? 0.77 : 0.57)) * (i === 2 ? 6 : 3),
-    );
+    const opacity = smooth(clamp((weightHere - 0.5) / 0.36));
     const shift =
       shifts[i] +
       (reduced.matches || i === 2
@@ -842,7 +879,7 @@ function updateStage() {
 
     if (i === 2) {
       $("#relayDesk").style.transform = el.style.transform;
-      $("#relayDesk").style.opacity = opacity;
+      $("#relayDesk").style.opacity = smooth(clamp((weightHere - 0.64) / 0.25));
     }
   });
 }
@@ -880,6 +917,7 @@ document.addEventListener("click", (event) => {
   if (!sections.includes(chapter)) return;
   event.preventDefault();
   cancelJump();
+  wheelUntil = 0;
   if (location.hash !== link.hash) history.pushState(null, "", link.hash);
   const from = scrollY,
     start = performance.now();

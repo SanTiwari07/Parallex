@@ -1082,6 +1082,9 @@ section[inert] #relayDesk {
 
 /* Keep the primary controls clear of phone browser chrome. */
 @media (max-width: 760px), (max-aspect-ratio: 4/5), (max-height: 500px) {
+  #halo {
+    display: none;
+  }
   .outline,
   #resetApp,
   #relayDesk .round,

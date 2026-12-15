@@ -72,7 +72,7 @@
     #fdfbf4
   );
 }
-.frame .rim-edge:nth-child(24) {
+.frame .rim-edge:last-child {
   background: linear-gradient(
     4deg,
     #413c36,
@@ -849,6 +849,19 @@
       #0005 38%,
       transparent 40%
     );
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5), (max-height: 500px) {
+  /* Paint camera details together on the rear face during rotation. */
+  .rear,
+  .camera,
+  .lens {
+    transform-style: flat;
+  }
+  .plate,
+  .lens,
+  .optics {
+    transform: none;
+  }
 }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
   #station.scan:after {

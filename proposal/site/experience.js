@@ -187,9 +187,10 @@ const story = [
 
 // Extrude only the perimeter. A stack of solid plates overdraws the whole
 // display for every millimetre of thickness, even when viewed head-on.
-function rim(node, w, h, radius, depth, z) {
+function rim(node, w, h, radius, depth, z, steps) {
   const points = [];
-  const steps = 5;
+  node.querySelectorAll(".rim-edge").forEach((edge) => edge.remove());
+  if (!steps) return;
   for (let corner = 0; corner < 4; corner++) {
     const x = corner === 0 || corner === 3 ? w - radius : radius;
     const y = corner < 2 ? h - radius : radius;
@@ -219,8 +220,15 @@ function rim(node, w, h, radius, depth, z) {
     node.append(edge);
   });
 }
-rim($(".frame"), 300, 639, 43, 33.4, 0);
-rim($(".camera"), 180, 180, 47, 12, 6);
+const compact = matchMedia(
+  "(max-width:760px),(max-aspect-ratio:4/5),(max-height:500px)",
+);
+function buildRims() {
+  rim($(".frame"), 300, 639, 43, 33.4, 0, compact.matches ? 3 : 5);
+  rim($(".camera"), 180, 180, 47, 12, 6, compact.matches ? 0 : 5);
+}
+buildRims();
+compact.addEventListener("change", buildRims);
 
 function linkMenu(open) {
   $("#nav").classList.toggle("show", open);
@@ -691,6 +699,30 @@ addEventListener(
   },
   { passive: true },
 );
+// On narrow screens scenes flow with the document. Their document coordinates
+// stay constant during scroll, unlike the sticky and fixed desktop scenes.
+let mobileLayout;
+function invalidateLayout() {
+  mobileLayout = null;
+  schedule();
+}
+const layoutObserver = new ResizeObserver(() => {
+  if (mobile.matches) invalidateLayout();
+});
+for (const el of [...sections, ...slots, ...copies, $("#relayDesk")])
+  layoutObserver.observe(el);
+
+function measureMobile(y) {
+  const measure = (el) => {
+    const { top, left, height, width } = el.getBoundingClientRect();
+    return { top: top + y, left, height, width };
+  };
+  return sections.map((section, i) => ({
+    ...measure(section),
+    scene: measure(slots[i].parentElement),
+    slot: measure(slots[i]),
+  }));
+}
 function updateStage(now = performance.now()) {
   update = 0;
   const target = scrollY;
@@ -710,25 +742,32 @@ function updateStage(now = performance.now()) {
   const h = innerHeight,
     w = innerWidth,
     narrow = mobile.matches;
-  const bounds = sections.map((el) => {
-    const rect = el.getBoundingClientRect();
-    return { top: rect.top + target - visualY, height: rect.height };
-  });
+  if (narrow && !mobileLayout) mobileLayout = measureMobile(target);
+  const bounds = narrow
+    ? mobileLayout
+    : sections.map((el) => el.getBoundingClientRect());
   let a = 0;
-  while (a < 7 && bounds[a + 1].top <= 1) a++;
+  const sectionOffset = narrow ? target : visualY - target;
+  while (a < 7 && bounds[a + 1].top - sectionOffset <= 1) a++;
   const b = Math.min(7, a + 1);
   const t =
-    a === b ? 0 : clamp(1 - bounds[b].top / Math.min(h, bounds[a].height));
+    a === b
+      ? 0
+      : clamp(1 - (bounds[b].top - sectionOffset) / Math.min(h, bounds[a].height));
   let f = smooth(clamp((t - 0.1) / 0.8));
   if (reduced.matches) f = +(t > 0.5);
   const index = f >= 0.5 ? b : a;
   // Read geometry only for the two chapters that can contribute to this frame.
   const boxes = [],
     shifts = [];
+  const offset = narrow ? target : 0;
   for (let i = a; i <= b; i++) {
-    const scene = slots[i].parentElement.getBoundingClientRect();
-    boxes[i] = slots[i].getBoundingClientRect();
-    shifts[i] = clamp(scene.top, h - scene.height, 0) - scene.top;
+    const scene = narrow
+      ? bounds[i].scene
+      : slots[i].parentElement.getBoundingClientRect();
+    const top = scene.top - offset;
+    boxes[i] = narrow ? bounds[i].slot : slots[i].getBoundingClientRect();
+    shifts[i] = clamp(top, h - scene.height, 0) - top;
   }
   if (index !== active) select(index);
   const pose = (i) => {
@@ -754,7 +793,7 @@ function updateStage(now = performance.now()) {
     const macro = i === 3 && rear && !narrow ? width * 0.39 : 0;
     return {
       x: box.left + box.width / 2,
-      y: box.top + box.height / 2 + shifts[i] + macro,
+      y: box.top - offset + box.height / 2 + shifts[i] + macro,
       width,
       angles,
     };
@@ -834,9 +873,12 @@ function updateStage(now = performance.now()) {
   }
   const hero = weight(0) + weight(7);
   canvas.style.opacity = 0.11 + 0.89 * hero;
-  canvas.style.transform = "translateY(" + -65 * weight(1) + "px)";
+  canvas.style.transform = compact.matches
+    ? ""
+    : "translateY(" + -65 * weight(1) + "px)";
   $(".grid").style.opacity = weight(3) + weight(4) * 0.45 + weight(5) * 0.55;
-  $("#halo").style.transform = "translate(" + x + "px," + y + "px)";
+  if (!compact.matches)
+    $("#halo").style.transform = "translate(" + x + "px," + y + "px)";
   if (!spin && weight(3) + weight(5) > 0.86) {
     const span = narrow ? W * 1.4 : Math.min(W * 1.4, w * 0.33);
     const rayX = 0.5 * span + 0.21 * W,
@@ -927,7 +969,10 @@ document.addEventListener("click", (event) => {
   );
   function seek(now) {
     const t = reduced.matches ? 1 : clamp((now - start) / duration);
-    const end = scrollY + chapter.getBoundingClientRect().top;
+    const end =
+      mobile.matches && mobileLayout
+        ? mobileLayout[sections.indexOf(chapter)].top
+        : scrollY + chapter.getBoundingClientRect().top;
     scrollTo({ top: mix(from, end, smooth(t)), behavior: "instant" });
     if (t < 1) jump = requestAnimationFrame(seek);
     else {
@@ -997,9 +1042,9 @@ addEventListener("resize", () => {
     sections[active].scrollIntoView({ behavior: "instant", block: "start" });
     layoutWidth = innerWidth;
   }
-  schedule();
+  invalidateLayout();
 });
 reduced.addEventListener("change", schedule);
-document.fonts.ready.then(schedule);
+document.fonts.ready.then(invalidateLayout);
 landscape();
 updateStage();
